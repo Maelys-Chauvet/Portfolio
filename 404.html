@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- La page peut s'afficher depuis n'importe quelle URL cassée : <base> force des chemins depuis la racine du site -->
+  <base href="/">
+  <title>Page introuvable · Maëlys Chauvet · Designer UX/UI</title>
+  <meta name="description" content="Cette page n'existe pas ou n'existe plus. Retrouvez le portfolio de Maëlys Chauvet, designer UX/UI.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="images/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.min.css">
+  <style>
+    .erreur {
+      min-height: 100vh;
+      padding: 130px var(--marge) 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+    }
+    .erreur__code {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 20px);
+      font-family: var(--police-titre);
+      font-size: clamp(5rem, 18vw, 11rem);
+      line-height: 1;
+      color: var(--noir);
+    }
+    .erreur__code img {
+      width: clamp(64px, 15vw, 150px);
+      height: auto;
+      animation: tourne 14s linear infinite;
+    }
+    .erreur h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+      text-wrap: balance;
+    }
+    .erreur__texte {
+      max-width: 460px;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .erreur__actions, .erreur__liens {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .erreur__actions { margin-top: 8px; }
+    .erreur__actions .btn { padding: 11px 24px; font-size: 0.85rem; }
+    .erreur__suite {
+      margin: 22px 0 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .erreur__liens a {
+      padding: 7px 16px;
+      background: var(--gris);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .erreur__liens a:hover { background: var(--rose); }
+    .erreur__signal { margin: 18px 0 0; font-size: 0.78rem; opacity: 0.75; }
+    .erreur__signal a { text-decoration: underline; text-underline-offset: 3px; }
+    .erreur__signal a:hover { color: #c93fc7; }
+  </style>
+</head>
+<body>
+
+  <div class="cadre" aria-hidden="true"></div>
+  <div class="cache-haut" aria-hidden="true"></div>
+  <div class="cache-bas"></div>
+  <div class="header-degrade" aria-hidden="true"></div>
+  <header class="nav">
+    <a href="index.html#accueil" class="nav__logo" aria-label="Accueil">
+      <img src="images/icons/icon-logo.svg" alt="Logo Maëlys Chauvet" width="120" height="30">
+    </a>
+  </header>
+
+  <main class="page-flottante">
+    <section class="erreur">
+      <p class="erreur__code" aria-hidden="true">4<img src="images/icons/icon-fleche-etoile.svg" alt="" width="150" height="150">4</p>
+      <h1>Oups, cette page est introuvable</h1>
+      <p class="erreur__texte">Le lien est peut-être cassé, ou la page n'existe plus. Pas de panique, voici de quoi repartir du bon pied.</p>
+
+      <div class="erreur__actions">
+        <a href="index.html#accueil" class="btn">Retour à l'accueil</a>
+        <a href="index.html#projets" class="btn">Voir mes projets</a>
+      </div>
+
+      <p class="erreur__suite">Pages utiles</p>
+      <nav class="erreur__liens" aria-label="Pages utiles">
+        <a href="index.html#apropos">À propos</a>
+        <a href="index.html#competences">Compétences</a>
+        <a href="index.html#projets">Projets</a>
+        <a href="index.html#parcours">Parcours</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="cv.pdf" download>Télécharger mon CV</a>
+      </nav>
+
+      <p class="erreur__signal">Un lien cassé ? <a href="mailto:hello.maelyschauvet@gmail.com?subject=Lien%20cass%C3%A9%20sur%20le%20portfolio">Dis-le-moi par mail</a>, je corrige vite.</p>
+    </section>
+  </main>
+
+</body>
+</html>

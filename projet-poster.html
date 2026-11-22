@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affiches · Maëlys Chauvet · Designer UX/UI</title>
+  <meta name="description" content="Galerie d'affiches et de créations graphiques par Maëlys Chauvet, designer UX/UI.">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="images/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.min.css">
+  <style>
+    /* ==========================================================
+        CODE COULEUR ET STYLE DÉDIÉ : GALERIE POSTERS
+        ========================================================== */
+    :root {
+      --projet-principal: #2B2D42;
+      --projet-clair: #F4F5F7;
+      --projet-fonce: #111111;
+      --projet-accent: #E0A96D;
+    }
+
+    .projet-header {
+      background: var(--projet-clair);
+      color: var(--projet-fonce);
+      padding: 130px var(--marge) 50px;
+      border-bottom-left-radius: var(--rayon-cadre);
+      border-bottom-right-radius: var(--rayon-cadre);
+      position: relative;
+    }
+
+    .projet-retour {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--blanc);
+      color: var(--projet-fonce);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 28px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .projet-retour:hover {
+      transform: translateX(-4px);
+      background: var(--projet-principal);
+      color: var(--blanc);
+    }
+
+    .partie-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--blanc);
+      color: var(--projet-principal);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .projet-titre {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      color: var(--projet-principal);
+      margin-bottom: 16px;
+      text-align: left;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .projet-intro {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--projet-fonce);
+      opacity: 0.95;
+      text-align: left;
+      margin-bottom: 30px;
+      max-width: 700px;
+    }
+
+    .projet-infos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .projet-infos li { display: flex; flex-direction: column; gap: 2px; }
+    .projet-infos strong {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--projet-principal);
+    }
+    .projet-infos span { font-size: 0.92rem; font-weight: 500; color: var(--projet-fonce); }
+
+    /* ==========================================================
+        GALERIE BENTO FORMAT POSTER (ASPECT RATIO VERTICAL)
+        ========================================================== */
+    .section-poster-bento {
+      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
+      margin: 60px auto;
+      padding: 0;
+    }
+
+    .poster-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-flow: dense; /* évite les trous quand une grande carte passe à la ligne */
+      gap: 24px;
+    }
+
+    .poster-card {
+      background: var(--projet-clair);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Variation de taille style Bento pour casser la monotonie */
+    .poster-card--large {
+      grid-column: span 2;
+    }
+
+    .poster-card figure {
+      margin: 0;
+      aspect-ratio: 3 / 4; /* Format affiche vertical par défaut */
+      width: 100%;
+      background: var(--blanc);
+      overflow: hidden;
+    }
+
+    .poster-card--large figure {
+      aspect-ratio: 16 / 10; /* paysage pour la grande carte */
+    }
+
+    .poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-card__content {
+      padding: 20px 24px;
+    }
+
+    .poster-card__content h3 {
+      font-size: 1.1rem;
+      color: var(--projet-principal);
+      margin-bottom: 6px;
+    }
+
+    .poster-card__content p {
+      font-size: 0.9rem;
+      color: var(--projet-fonce);
+      margin: 0;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================
+        LIENS VERS LES PUBLICATIONS (styles manquants ajoutés)
+        ========================================================== */
+    .section-liens {
+      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
+      margin: 0 auto 60px;
+    }
+    .section-liens h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      color: var(--projet-fonce);
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+    .liens-projet { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .liens-projet a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--projet-clair);
+      color: var(--projet-fonce);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .liens-projet a:hover {
+      transform: translateY(-2px);
+      background: var(--projet-principal);
+      color: var(--blanc);
+    }
+
+    @media (max-width: 900px) {
+      .poster-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .poster-card--large {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .poster-bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .poster-card--large {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CADRE FIXE & NAVIGATION -->
+  <div class="cadre" aria-hidden="true"></div>
+  <div class="cache-haut" aria-hidden="true"></div>
+  <div class="cache-bas">
+    <a href="index.html#contact" class="stage-onglet">Je cherche un stage de 6 mois à partir de janvier 2027. Écrivez-moi, je réponds vite !</a>
+  </div>
+  <div class="header-degrade" aria-hidden="true"></div>
+  
+  <header class="nav">
+    <a href="index.html#accueil" class="nav__logo" aria-label="Accueil">
+      <img src="images/icons/icon-logo.svg" alt="Logo Maëlys Chauvet" width="120" height="30">
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" aria-label="Navigation principale">
+      <ul class="nav__liens">
+        <li><a href="index.html#accueil">Accueil</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-flottante">
+    
+    <!-- EN-TÊTE DE LA GALERIE -->
+    <section class="projet-header">
+      <a href="index.html#projets" class="projet-retour">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        Retour aux projets
+      </a>
+      <div>
+        <span class="partie-badge">Direction Artistique</span>
+        <h1 class="projet-titre">Série d'Affiches</h1>
+        <p class="projet-intro">Exploration graphique et typographique à travers une collection d'affiches axées sur la mise en page éditoriale et le contraste visuel.</p>
+        <ul class="projet-infos">
+          <li><strong>Domaine</strong><span>Graphisme & Print</span></li>
+          <li><strong>Format</strong><span>Affiches / Posters</span></li>
+          <li><strong>Réalisé en</strong><span>2026</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GALERIE BENTO POSTERS -->
+    <section class="section-poster-bento reveal">
+      <div class="poster-bento-grid">
+        
+        <!-- Affiche 1 -->
+        <article class="poster-card">
+          <figure>
+            <img src="images/projets/affiches/poster-1.webp" alt="Affiche 1 de la série" loading="lazy">
+          </figure>
+          <div class="poster-card__content">
+            <h3>Titre de l'affiche 01</h3>
+            <p>Recherche typographique et composition épurée.</p>
+          </div>
+        </article>
+
+        <!-- Affiche 2 -->
+        <article class="poster-card">
+          <figure>
+            <img src="images/projets/affiches/poster-2.webp" alt="Affiche 2 de la série" loading="lazy">
+          </figure>
+          <div class="poster-card__content">
+            <h3>Titre de l'affiche 02</h3>
+            <p>Jeu de contrastes et exploration chromatique.</p>
+          </div>
+        </article>
+
+        <!-- Affiche 3 -->
+        <article class="poster-card">
+          <figure>
+            <img src="images/projets/affiches/poster-3.webp" alt="Affiche 3 de la série" loading="lazy">
+          </figure>
+          <div class="poster-card__content">
+            <h3>Titre de l'affiche 03</h3>
+            <p>Mise en valeur de la grille éditoriale.</p>
+          </div>
+        </article>
+
+        <!-- Affiche 4 (Grand format bento) -->
+        <article class="poster-card poster-card--large">
+          <figure>
+            <img src="images/projets/affiches/poster-4.webp" alt="Affiche 4 de la série" loading="lazy">
+          </figure>
+          <div class="poster-card__content">
+            <h3>Série événementielle</h3>
+            <p>Déclinaison grand format pour support d'exposition physique.</p>
+          </div>
+        </article>
+
+        <!-- Affiche 5 -->
+        <article class="poster-card">
+          <figure>
+            <img src="images/projets/affiches/poster-5.webp" alt="Affiche 5 de la série" loading="lazy">
+          </figure>
+          <div class="poster-card__content">
+            <h3>Titre de l'affiche 05</h3>
+            <p>Minimalisme et équilibre des masses.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LIENS VERS LES PUBLICATIONS -->
+    <section class="section-liens reveal">
+      <h2>Retrouvez ce projet en ligne</h2>
+      <ul class="liens-projet">
+        <li><a href="https://www.behance.net/MaelysChvt" target="_blank" rel="noopener">Mon projet Behance ↗</a></li>
+        <li><a href="https://www.instagram.com/meagraph/" target="_blank" rel="noopener">Mon post Instagram ↗</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="contact" id="contact">
+    <div class="contact__contenu reveal">
+      <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
+      <div class="contact__texte">
+        <h2>On travaille ensemble ?</h2>
+        <p>Je cherche un stage de 6 mois à partir de janvier 2027.<br>Écrivez-moi, je réponds vite !</p>
+        <a class="contact__mail" href="mailto:hello.maelyschauvet@gmail.com">hello.maelyschauvet@gmail.com</a>
+        <div class="contact__actions">
+          <a href="index.html#projets" class="btn">Voir mes projets</a>
+          <ul class="reseaux">
+            <li><a href="https://www.linkedin.com/in/ma%C3%ABlys-chauvet/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></li>
+            <li><a href="https://www.behance.net/MaelysChvt" target="_blank" rel="noopener" aria-label="Behance">Bē</a></li>
+            <li><a href="https://www.instagram.com/meagraph/" target="_blank" rel="noopener" aria-label="Instagram">Ig</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="contact__legal">© 2026 Maëlys Chauvet · <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

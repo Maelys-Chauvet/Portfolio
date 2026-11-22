@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jelys · Maëlys Chauvet · Designer UX/UI</title>
+  <meta name="description" content="Étude de cas du projet Jelys : maquette Figma d'un site web retraçant l'histoire de Nintendo.">
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="images/FAVICON.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.min.css">
+  <style>
+    /* ==========================================================
+       CODE COULEUR DÉDIÉ AU PROJET : JELYS
+       ========================================================== */
+    :root {
+      --projet-principal: #E60012; /* rouge Nintendo */
+      --projet-clair: #F7EFDD;     /* teinte claire de l'or, fonds d'en-tête, badges, liens */
+      --projet-fonce: #363636;     /* textes et titres */
+      --projet-accent: #D8B476;    /* or Famicom */
+      --projet-bleu: #03ADEF;      /* bleu Joy-Con */
+    }
+
+    .projet-header {
+      background: var(--projet-clair);
+      color: var(--projet-fonce);
+      padding: 130px var(--marge) 50px;
+      border-bottom-left-radius: var(--rayon-cadre);
+      border-bottom-right-radius: var(--rayon-cadre);
+      position: relative;
+    }
+
+    .projet-retour {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--blanc);
+      color: var(--projet-fonce);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 28px;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .projet-retour:hover {
+      transform: translateX(-4px);
+      background: var(--projet-principal);
+      color: var(--blanc);
+    }
+
+    .projet-en-tete-grid > div:first-child { padding-bottom: 56px; } /* remonte le bloc texte pour qu'il paraisse centré */
+    .projet-en-tete-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .partie-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--blanc);
+      color: var(--projet-principal);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .projet-titre {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      color: var(--projet-principal);
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .projet-intro {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--projet-fonce);
+      opacity: 0.95;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+
+
+    /* Sections de conception éditoriales (SANS AUCUN TRAIT NI OMBRE) */
+    .section-conception {
+      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
+      margin: 0 auto;
+      padding: clamp(60px, 8vw, 90px) 0 20px 0;
+    }
+
+    /* Badges "Partie 0X" : même fond pour TOUTES les parties (bilan inclus) */
+    .section-conception .partie-badge,
+    .section-bilan .partie-badge {
+      background: var(--projet-clair);
+    }
+
+    /* Titres : texte toujours sous le titre, retour à la ligne autorisé */
+    .section-conception h2,
+    .section-bilan h2 {
+      display: block;
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      line-height: 1.15;
+      color: var(--projet-fonce);
+      margin: 0 0 20px;
+      text-align: left;
+      text-wrap: balance;
+    }
+    .projet-titre { line-height: 1.05; text-wrap: balance; }
+    .projet-intro--bilan { font-size: 0.95rem; margin: 0 0 20px; max-width: none; }
+
+    .projet-infos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .projet-infos li { display: flex; flex-direction: column; gap: 2px; }
+    .projet-infos strong {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--projet-principal);
+    }
+    .projet-infos span { font-size: 0.92rem; font-weight: 500; color: var(--projet-fonce); }
+
+    /* Pastilles de palette */
+    .palette { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .palette li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 6px;
+      background: var(--projet-clair);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--projet-fonce);
+    }
+    .palette li span { width: 22px; height: 22px; border-radius: 50%; background: var(--c); }
+
+    /* Aucune ombre sur les visuels */
+    .projet-header img, .visuel-bloc, .visuel-bloc img, .bento-v figure, .bento-v img {
+      box-shadow: none; filter: none;
+    }
+
+    /* Carrousel bento vertical infini */
+    .bento-v {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      height: 480px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+    }
+    .bento-v__col { overflow: hidden; }
+    .bento-v__track {
+      display: flex;
+      flex-direction: column;
+      animation: bento-monte 32s linear infinite;
+      will-change: transform;
+    }
+    .bento-v__col--inverse .bento-v__track { animation-name: bento-descend; animation-duration: 38s; }
+    .bento-v__set {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 14px;
+    }
+    .bento-v figure {
+      margin: 0;
+      aspect-ratio: var(--ar, 1/1);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--blanc);
+    }
+    .bento-v img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes bento-monte    { from { transform: translateY(0); }    to { transform: translateY(-50%); } }
+    @keyframes bento-descend  { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
+    .texte-riche p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 16px;
+      color: var(--noir);
+      text-align: left;
+    }
+
+    .grille-2colonnes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .texte-riche .partie-badge { margin-bottom: 14px; }
+    .texte-riche h2 { margin-top: 0; }
+
+    .visuel-bloc {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--projet-clair);
+      height: 320px;
+    }
+    .visuel-bloc img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section Bilan épurée, sans aucune ombre */
+    .section-bilan {
+      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
+      margin: 60px auto;
+      padding: clamp(40px, 6vw, 64px) 0;
+    }
+
+    .bilan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .bilan-card {
+      background: var(--gris);
+      padding: 28px;
+      border-radius: 20px;
+    }
+    .bilan-card h3 {
+      font-size: 1.1rem;
+      color: var(--projet-principal);
+      margin-bottom: 10px;
+    }
+    .bilan-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--noir);
+    }
+
+    /* Liens vers les publications du projet */
+    .section-liens {
+      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
+      margin: 0 auto 60px;
+    }
+    .section-liens h2 {
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      color: var(--projet-fonce);
+      margin: 0 0 20px;
+      text-wrap: balance;
+    }
+    .liens-projet { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .liens-projet a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--projet-clair);
+      color: var(--projet-fonce);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .liens-projet a:hover {
+      transform: translateY(-2px);
+      background: var(--projet-principal);
+      color: var(--blanc);
+    }
+
+    @media (max-width: 860px) {
+      .projet-en-tete-grid > div:first-child { padding-bottom: 0; }
+      .projet-en-tete-grid, .grille-2colonnes, .bilan-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .visuel-bloc {
+        height: 240px;
+      }
+      .bento-v { height: 380px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- CADRE FIXE & NAVIGATION                    -->
+  <!-- ========================================== -->
+  <div class="cadre" aria-hidden="true"></div>
+  <div class="cache-haut" aria-hidden="true"></div>
+  <div class="cache-bas">
+    <a href="index.html#contact" class="stage-onglet">Je cherche un stage de 6 mois à partir de janvier 2027. Écrivez-moi, je réponds vite !</a>
+  </div>
+  <div class="header-degrade" aria-hidden="true"></div>
+  
+  <header class="nav">
+    <a href="index.html#accueil" class="nav__logo" aria-label="Accueil">
+      <img src="images/icons/icon-logo.svg" alt="Logo Maëlys Chauvet" width="120" height="30">
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" aria-label="Navigation principale">
+      <ul class="nav__liens">
+        <li><a href="index.html#accueil">Accueil</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-flottante">
+    
+    <!-- EN-TÊTE DU PROJET -->
+    <section class="projet-header">
+      <a href="index.html#projets" class="projet-retour">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        Retour aux projets
+      </a>
+      <div class="projet-en-tete-grid">
+        <div>
+          <span class="partie-badge">UI/UX</span> <!-- Design / Dev / UI/UX / Vidéo -->
+          <h1 class="projet-titre">Jelys</h1>
+          <p class="projet-intro">Maquette de site web réalisée sur Figma, qui retrace l'histoire de Nintendo à travers une interface colorée, claire et inspirée de l'univers du jeu vidéo.</p>
+          <!-- Infos projet : modifie / ajoute / supprime des lignes selon le projet -->
+          <ul class="projet-infos">
+            <li><strong>Logiciels</strong><span>Figma</span></li>
+            <li><strong>Type</strong><span>Projet personnel</span></li>
+            <li><strong>Réalisé en</strong><span>2026</span></li>
+          </ul>
+        </div>
+
+        <!-- Carrousel bento vertical infini : 2 colonnes, sens opposés. Remplace les images par celles du projet. -->
+        <div class="bento-v" aria-label="Aperçu des visuels du projet">
+          <div class="bento-v__col">
+            <div class="bento-v__track">
+              <div class="bento-v__set">
+                <figure style="--ar:4/5"><img src="images/projets/jelys/IMG1.webp" alt="Visuel du projet Jelys 1" loading="lazy"></figure>
+                <figure style="--ar:1/1"><img src="images/projets/jelys/IMG2.webp" alt="Visuel du projet Jelys 2" loading="lazy"></figure>
+                <figure style="--ar:3/4"><img src="images/projets/jelys/IMG3.webp" alt="Visuel du projet Jelys 3" loading="lazy"></figure>
+              </div>
+              <div class="bento-v__set" aria-hidden="true">
+                <figure style="--ar:4/5"><img src="images/projets/jelys/IMG1.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:1/1"><img src="images/projets/jelys/IMG2.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:3/4"><img src="images/projets/jelys/IMG3.webp" alt="" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+          <div class="bento-v__col bento-v__col--inverse">
+            <div class="bento-v__track">
+              <div class="bento-v__set">
+                <figure style="--ar:1/1"><img src="images/projets/jelys/IMG4.webp" alt="Visuel du projet Jelys 4" loading="lazy"></figure>
+                <figure style="--ar:4/5"><img src="images/projets/jelys/IMG5.webp" alt="Visuel du projet Jelys 5" loading="lazy"></figure>
+                <figure style="--ar:4/3"><img src="images/projets/jelys/IMG6.webp" alt="Visuel du projet Jelys 6" loading="lazy"></figure>
+              </div>
+              <div class="bento-v__set" aria-hidden="true">
+                <figure style="--ar:1/1"><img src="images/projets/jelys/IMG4.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:4/5"><img src="images/projets/jelys/IMG5.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:4/3"><img src="images/projets/jelys/IMG6.webp" alt="" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 1 : CONTEXTE & OBJECTIFS -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 01</span>
+          <h2>Contexte & Objectifs</h2>
+          <p>Jelys est un projet personnel : la maquette d'un site web consacré à l'histoire de Nintendo, de ses débuts à ses consoles les plus récentes. L'objectif était de raconter cette histoire de façon visuelle et rythmée, dans une interface claire et agréable à parcourir.</p>
+          <p>Ce projet m'a aussi permis de travailler un sujet qui me passionne, avec une vraie liberté créative.</p>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/jelys/IMG7.webp" alt="Contexte du projet Jelys" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 2 : RECHERCHE & ANALYSE -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 02</span>
+          <h2>Recherche & Planche tendance</h2>
+          <p>Pour trouver la direction du projet, j'ai réalisé une planche tendance dans Figma. Elle réunit les logos de Nintendo, Sony et Xbox, des consoles emblématiques comme la NES et la Switch, des typographies et des visuels d'ambiance.</p>
+          <p>Cette planche m'a servi de référence tout au long du projet pour garder une identité cohérente.</p>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/jelys/IMG8.webp" alt="Planche tendance du projet Jelys" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 3 : INTENTIONS CRÉATIVES -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 03</span>
+          <h2>Intentions créatives & Identité</h2>
+          <p>La palette est directement issue de la planche tendance : le rouge emblématique de Nintendo, l'or des consoles Famicom, un gris très foncé pour les contrastes et un bleu inspiré des manettes de la Switch.</p>
+          <p>Les typographies, larges et affirmées, donnent un côté rétro-gaming tout en restant lisibles sur l'écran.</p>
+          <ul class="palette" aria-label="Palette de couleurs du projet">
+            <li style="--c:#D8B476"><span></span>D8B476</li>
+            <li style="--c:#E60012"><span></span>E60012</li>
+            <li style="--c:#363636"><span></span>363636</li>
+            <li style="--c:#03ADEF"><span></span>03ADEF</li>
+          </ul>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/jelys/IMG9.webp" alt="Palette et intentions créatives de Jelys" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 4 : RÉALISATION & DÉCLINAISONS -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 04</span>
+          <h2>Maquette & Interface</h2>
+          <p>L'interface a été conçue dans Figma, avec une mise en page claire qui met en valeur chaque étape de l'histoire de la marque et des consoles.</p>
+          <p>Le soin apporté aux couleurs, aux espacements et à la cohérence des écrans donne un rendu fidèle à l'univers Nintendo.</p>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/jelys/IMG10.webp" alt="Maquette Figma du site Jelys" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 5 : BILAN -->
+    <section class="section-bilan reveal">
+      <span class="partie-badge">Partie 05</span>
+      <h2>Résultats & Apprentissages</h2>
+      <p class="projet-intro projet-intro--bilan">Ce projet m'a permis de construire une identité visuelle complète à partir d'une planche tendance, puis de la décliner dans une maquette cohérente sur Figma.</p>
+      
+      <div class="bilan-grid">
+        <div class="bilan-card">
+          <h3>Compétences développées</h3>
+          <p>Création d'une planche tendance, définition d'une palette et d'une direction artistique, et maquettage d'interfaces sur Figma.</p>
+        </div>
+        <div class="bilan-card">
+          <h3>Perspectives & Améliorations</h3>
+          <p>La maquette pourrait être prolongée par un prototype interactif et par une version mobile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIENS : remplace chaque href par le lien du post concerné (supprime la ligne si pas de post) -->
+    <section class="section-liens reveal">
+      <h2>Retrouvez ce projet en ligne</h2>
+      <ul class="liens-projet">
+        <li><a href="https://www.linkedin.com/in/ma%C3%ABlys-chauvet/" target="_blank" rel="noopener">Mon post LinkedIn ↗</a></li>
+        <li><a href="https://www.behance.net/MaelysChvt" target="_blank" rel="noopener">Mon projet Behance ↗</a></li>
+        <li><a href="https://www.instagram.com/meagraph/" target="_blank" rel="noopener">Mon post Instagram ↗</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="contact" id="contact">
+    <div class="contact__contenu reveal">
+      <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
+      <div class="contact__texte">
+        <h2>On travaille ensemble ?</h2>
+        <p>Je cherche un stage de 6 mois à partir de janvier 2027.<br>Écrivez-moi, je réponds vite !</p>
+        <a class="contact__mail" href="mailto:hello.maelyschauvet@gmail.com">hello.maelyschauvet@gmail.com</a>
+        <div class="contact__actions">
+          <a href="index.html#projets" class="btn">Voir mes projets</a>
+          <ul class="reseaux">
+            <li><a href="https://www.linkedin.com/in/ma%C3%ABlys-chauvet/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></li>
+            <li><a href="https://www.behance.net/MaelysChvt" target="_blank" rel="noopener" aria-label="Behance">Bē</a></li>
+            <li><a href="https://www.instagram.com/meagraph/" target="_blank" rel="noopener" aria-label="Instagram">Ig</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="contact__legal">© 2026 Maëlys Chauvet · <a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
