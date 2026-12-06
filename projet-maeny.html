@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maeny · Maëlys Chauvet · Designer UX/UI</title>
+  <meta name="description" content="Étude de cas du projet Maeny : application mobile de covoiturage éco-responsable.">
+  <meta name="robots" content="noindex"> <!-- À SUPPRIMER une fois la page complétée -->
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.min.css">
+  <style>
+    /* ==========================================================
+       CODE COULEUR DÉDIÉ AU PROJET : MAENY
+       ========================================================== */
+    /* Palette provisoire : à remplacer par la charte de Maeny */
+    :root {
+      --projet-principal: #2F7D4F;
+      --projet-clair: #E8F3EC;
+      --projet-fonce: #14301F;
+      --projet-accent: #8FD3A5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================== -->
+  <!-- CADRE FIXE & NAVIGATION                    -->
+  <!-- ========================================== -->
+  <div class="cadre" aria-hidden="true"></div>
+  <div class="cache-haut" aria-hidden="true"></div>
+  <div class="cache-bas">
+    <a href="index.html#contact" class="stage-onglet"><span class="stage-onglet__long">Je cherche un stage de 6 mois à partir de janvier 2027. Écrivez-moi, je réponds vite !</span><span class="stage-onglet__court">Stage dès janvier 2027 · Écrivez-moi !</span></a>
+  </div>
+  <div class="header-degrade" aria-hidden="true"></div>
+  
+  <header class="nav">
+    <a href="index.html#accueil" class="nav__logo" aria-label="Accueil">
+      <img src="images/icons/icon-logo.svg" alt="Logo Maëlys Chauvet" width="120" height="30">
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" aria-label="Navigation principale">
+      <ul class="nav__liens">
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-flottante">
+
+    <!-- EN-TÊTE DU PROJET -->
+    <section class="projet-header">
+      <a href="index.html#projets" class="projet-retour">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        Retour aux projets
+      </a>
+      <div class="projet-en-tete-grid">
+        <div>
+          <span class="partie-badge">UI/UX</span> <!-- Design / Dev / UI/UX / Vidéo -->
+          <h1 class="projet-titre">Maeny</h1>
+          <p class="projet-intro">Application mobile de covoiturage éco-responsable. [À compléter : une ou deux phrases sur le concept, la cible et ton rôle.]</p>
+          <ul class="projet-infos">
+            <li><strong>Logiciels</strong><span>[À compléter]</span></li>
+            <li><strong>Type</strong><span>[À compléter]</span></li>
+            <li><strong>Réalisé en</strong><span>[À compléter]</span></li>
+          </ul>
+        </div>
+
+        <!-- Carrousel bento vertical infini : remplace les images par celles du projet -->
+        <div class="bento-v" aria-label="Aperçu des visuels du projet">
+          <div class="bento-v__col">
+            <div class="bento-v__track">
+              <div class="bento-v__set">
+                <figure style="--ar:4/5"><img src="images/projets/maeny/IMG1.webp" alt="Visuel du projet Maeny 1" loading="lazy"></figure>
+                <figure style="--ar:1/1"><img src="images/projets/maeny/IMG2.webp" alt="Visuel du projet Maeny 2" loading="lazy"></figure>
+                <figure style="--ar:3/4"><img src="images/projets/maeny/IMG3.webp" alt="Visuel du projet Maeny 3" loading="lazy"></figure>
+              </div>
+              <div class="bento-v__set" aria-hidden="true">
+                <figure style="--ar:4/5"><img src="images/projets/maeny/IMG1.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:1/1"><img src="images/projets/maeny/IMG2.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:3/4"><img src="images/projets/maeny/IMG3.webp" alt="" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+          <div class="bento-v__col bento-v__col--inverse">
+            <div class="bento-v__track">
+              <div class="bento-v__set">
+                <figure style="--ar:1/1"><img src="images/projets/maeny/IMG4.webp" alt="Visuel du projet Maeny 1" loading="lazy"></figure>
+                <figure style="--ar:4/5"><img src="images/projets/maeny/IMG5.webp" alt="Visuel du projet Maeny 2" loading="lazy"></figure>
+                <figure style="--ar:4/3"><img src="images/projets/maeny/IMG6.webp" alt="Visuel du projet Maeny 3" loading="lazy"></figure>
+              </div>
+              <div class="bento-v__set" aria-hidden="true">
+                <figure style="--ar:1/1"><img src="images/projets/maeny/IMG4.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:4/5"><img src="images/projets/maeny/IMG5.webp" alt="" loading="lazy"></figure>
+                <figure style="--ar:4/3"><img src="images/projets/maeny/IMG6.webp" alt="" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 1 -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 01</span>
+          <h2>Contexte & Enjeux</h2>
+          <p>[À compléter : contexte du projet, problème de mobilité adressé et objectifs.]</p>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/maeny/IMG7.webp" alt="Contexte du projet Maeny" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 2 -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 02</span>
+          <h2>Recherche & Analyse de l'existant</h2>
+          <p>[À compléter : analyse des applications de covoiturage existantes, entretiens ou personas.]</p>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/maeny/IMG8.webp" alt="Recherche et analyse Maeny" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 3 -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 03</span>
+          <h2>Intentions créatives & Parti pris</h2>
+          <p>[À compléter : direction artistique, ton éco-responsable, choix de couleurs et de typographies.]</p>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/maeny/IMG9.webp" alt="Intentions créatives Maeny" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 4 -->
+    <section class="section-conception reveal">
+      <div class="grille-2colonnes">
+        <div class="texte-riche">
+          <span class="partie-badge">Partie 04</span>
+          <h2>Réalisation & Déclinaisons</h2>
+          <p>[À compléter : parcours utilisateur, wireframes, maquettes et prototype des écrans.]</p>
+        </div>
+        <div class="visuel-bloc">
+          <img src="images/projets/maeny/IMG10.webp" alt="Maquettes de l'application Maeny" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE 5 : BILAN -->
+    <section class="section-bilan reveal">
+      <span class="partie-badge">Partie 05</span>
+      <h2>Résultats & Apprentissages</h2>
+      <p class="projet-intro projet-intro--bilan">[À compléter : bilan global du projet.]</p>
+
+      <div class="bilan-grid">
+        <div class="bilan-card">
+          <h3>Compétences développées</h3>
+          <p>[À compléter]</p>
+        </div>
+        <div class="bilan-card">
+          <h3>Perspectives & Améliorations</h3>
+          <p>[À compléter]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIENS : décommente et remplace les href quand les publications existent
+    <section class="section-liens reveal">
+      <h2>Retrouvez ce projet en ligne</h2>
+      <ul class="liens-projet">
+        <li><a href="URL_BEHANCE" target="_blank" rel="noopener">Mon projet Behance ↗</a></li>
+        <li><a href="URL_LINKEDIN" target="_blank" rel="noopener">Mon post LinkedIn ↗</a></li>
+      </ul>
+    </section>
+    -->
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="contact" id="contact">
+    <div class="contact__contenu reveal">
+      <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
+      <div class="contact__texte">
+        <h2>On travaille ensemble ?</h2>
+        <p>Je cherche un stage de 6 mois à partir de janvier 2027.<br>Écrivez-moi, je réponds vite !</p>
+        <a class="contact__mail" href="mailto:hello.maelyschauvet@gmail.com">hello.maelyschauvet@gmail.com</a>
+        <div class="contact__actions">
+          <a href="index.html#projets" class="btn">Voir mes projets</a>
+          <ul class="reseaux">
+            <li><a href="https://www.linkedin.com/in/ma%C3%ABlys-chauvet/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></li>
+            <li><a href="https://www.behance.net/MaelysChvt" target="_blank" rel="noopener" aria-label="Behance">Bē</a></li>
+            <li><a href="https://www.instagram.com/meagraph/" target="_blank" rel="noopener" aria-label="Instagram">Ig</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="contact__legal">© 2026 Maëlys Chauvet · <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

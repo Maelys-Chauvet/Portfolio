@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maëlys Chauvet · Designer UX/UI</title>
   <meta name="description" content="Portfolio de Maëlys Chauvet, étudiante en BUT MMI et designer UX/UI.">
-  <link rel="icon" type="image/x-icon" sizes="32x32" href="images/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&family=Roboto:wght@400;500;700&display=swap">
@@ -126,49 +126,31 @@
 
       <div class="bento-wrap reveal">
         <div class="bento" id="bento" tabindex="0" aria-label="Projets, faire glisser horizontalement">
-          
-          <a href="#" class="tuile tuile--haute tuile--img" data-type="uiux">
-            <img class="tuile__img" src="images/projets/maeny/#" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
-            <span class="tuile__tag">Design</span>
-            <span class="tuile__nom">Maeny</span>
-            <span class="tuile__desc">Application mobile de covoiturage éco-responsable.</span>
-          </a>
-          
-          <a href="projet-az2m.html" class="tuile tuile--grande tuile--img" data-type="design">
-            <img class="tuile__img" src="images/projets/az2m/#" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
+          <!-- Ordre = placement dans la grille. Centre : projets terminés (avec miniature). Côtés : projets en cours (badge « En cours », sans miniature). -->
+
+          <!-- EN COURS · gauche -->
+          <a href="projet-az2m.html" class="tuile tuile--grande" data-type="design">
+            <span class="tuile__badge">En cours</span>
             <span class="tuile__tag">Design</span>
             <span class="tuile__nom">AZ2M</span>
             <span class="tuile__desc">Identité visuelle complète et affiches événementielles.</span>
           </a>
-          
-          <a href="projet-tourly.html" class="tuile tuile--large tuile--img" data-type="uiux">
-            <img class="tuile__img" src="images/projets/tourly/#" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
-            <span class="tuile__tag">UI/UX</span>
-            <span class="tuile__nom">Tourly</span>
-            <span class="tuile__desc">Projet complet de création de produit numérique piloté de bout en bout en tant que chef de projet.</span>
-          </a>
-          
-          <a href="projet-poster.html" class="tuile tuile--petite tuile--img" data-type="design">
-             <img class="tuile__img" src="images/projets/poster/#" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
-            <span class="tuile__tag">Design</span>
-            <span class="tuile__nom">Poster</span>
-            <span class="tuile__desc">Spot publicitaire et motion design institutionnel.</span>
-          </a>
-          
-          <a href="projet-angel-of-my-dreams.html" class="tuile tuile--large tuile--img" data-type="video">
-            <img class="tuile__img" src="images/projets/mm/IMG3.webp" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
-            <span class="tuile__tag">Vidéo</span>
-            <span class="tuile__nom">Mixed Media — « Angel of My Dreams » (Jade)</span>
-            <span class="tuile__desc">Projet artistique hybride articulant numérique et matière.</span>
-          </a>
-          
+
+          <!-- TERMINÉS · centre -->
           <a href="projet-ophioglossum.html" class="tuile tuile--haute tuile--img" data-type="dev">
             <img class="tuile__img" src="images/projets/Ophioglossum/IMG3.webp" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
             <span class="tuile__tag">Dev</span>
             <span class="tuile__nom">Ophioglossum</span>
             <span class="tuile__desc">Projet universitaire en deux étapes (SAE) axé sur la conception et le développement web.</span>
           </a>
-          
+
+          <a href="projet-angel-of-my-dreams.html" class="tuile tuile--large tuile--img" data-type="video">
+            <img class="tuile__img" src="images/projets/mm/IMG3.webp" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
+            <span class="tuile__tag">Vidéo</span>
+            <span class="tuile__nom">Mixed Media — « Angel of My Dreams » (Jade)</span>
+            <span class="tuile__desc">Projet artistique hybride articulant numérique et matière.</span>
+          </a>
+
           <a href="projet-jelys.html" class="tuile tuile--petite tuile--img" data-type="uiux">
             <img class="tuile__img" src="images/projets/jelys/IMG1.webp" alt="" width="540" height="420" loading="lazy" decoding="async" draggable="false">
             <span class="tuile__tag">UI/UX</span>
@@ -181,6 +163,28 @@
             <span class="tuile__tag">Design</span>
             <span class="tuile__nom">Kiln Pottery</span>
             <span class="tuile__desc">Création d'une identité de marque fictive spécialisée dans la poterie artisanale.</span>
+          </a>
+
+          <!-- EN COURS · droite -->
+          <a href="projet-maeny.html" class="tuile tuile--haute" data-type="uiux">
+            <span class="tuile__badge">En cours</span>
+            <span class="tuile__tag">UI/UX</span>
+            <span class="tuile__nom">Maeny</span>
+            <span class="tuile__desc">Application mobile de covoiturage éco-responsable.</span>
+          </a>
+
+          <a href="projet-tourly.html" class="tuile tuile--petite" data-type="uiux">
+            <span class="tuile__badge">En cours</span>
+            <span class="tuile__tag">UI/UX</span>
+            <span class="tuile__nom">Tourly</span>
+            <span class="tuile__desc">Projet complet de création de produit numérique piloté de bout en bout en tant que chef de projet.</span>
+          </a>
+
+          <a href="projet-poster.html" class="tuile tuile--petite" data-type="design">
+            <span class="tuile__badge">En cours</span>
+            <span class="tuile__tag">Design</span>
+            <span class="tuile__nom">Poster</span>
+            <span class="tuile__desc">Série d'affiches : exploration typographique et mise en page éditoriale.</span>
           </a>
         </div>
       </div>

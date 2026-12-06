@@ -25,14 +25,16 @@ Référentiel des couleurs, typographies, espacements et composants du site. Tou
 | Blanc | `--blanc` | `#FEFEFE` | Fond de page, tags, cartes |
 | Gris | `--gris` | `#F4F4F4` | Cartes, filtres, bloc "À propos" |
 
-### Couleurs ponctuelles (hors variables)
+### Couleurs ponctuelles (désormais des variables)
 
-| Valeur | Usage |
-|---|---|
-| `#f3a6f1` | Fond des tuiles projets |
-| `#c93fc7` | Hover des liens (nav, mentions légales) |
-| `#5a2f59` / `#8a3f88` | Dégradé animé de l'onglet "stage" |
-| `rgb(255,148,253)` → `rgb(255,105,240)` → `rgb(238,130,238)` | Dégradé du blob (portrait en étoile) |
+| Variable | Valeur | Usage |
+|---|---|---|
+| `--rose-tuile` | `#f3a6f1` | Fond des tuiles projets |
+| `--rose-hover` | `#c93fc7` | Hover des liens (nav, mentions légales) |
+| `--prune` / `--prune-clair` | `#5a2f59` / `#8a3f88` | Dégradé animé de l'onglet "stage" |
+| `--blob-1` / `--blob-2` / `--blob-3` | `rgb(255,148,253)` → `rgb(255,105,240)` → `rgb(238,130,238)` | Dégradé du blob (portrait en étoile) |
+| `--noir-rgb`, `--rose-rgb`, `--blanc-rgb`, `--noir-pur-rgb` | triplets RGB | Pour les ombres et dégradés : `rgba(var(--noir-rgb), .12)` |
+| `--masque` | `#000` | Masques en dégradé (opaque) |
 
 ### Palette par projet (exemple : Kiln Pottery)
 
@@ -157,8 +159,9 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | `.blob` | Portrait masqué en forme d'étoile, fond dégradé rose |
 | `.encart` | Petite carte blanche flottante ("En ce moment") |
 | `.carte` | Carte compétence inclinée (`--rot`, `--dy`), se redresse et grossit au survol |
-| `.tuile` (+ `--haute`, `--large`, `--grande`) | Tuile du bento projets. `.tuile--img` ajoute une image de fond avec dégradé sombre |
+| `.tuile` (+ `--haute`, `--large`, `--grande`) ; ordre du HTML = placement : projets terminés au centre, projets en cours sur les côtés | Tuile du bento projets. `.tuile--img` ajoute une image de fond avec dégradé sombre |
 | `.tuile__tag` | Pastille blanche de catégorie |
+| `.tuile__badge` | Pastille noire « En cours » en haut à droite, pour les projets sans miniature (tuile rose sans `.tuile--img`) |
 | `.etape` | Carte du parcours, légèrement inclinée, se redresse au survol |
 | `.reseaux a` | Bouton carré réseau social, rose au survol |
 
@@ -172,6 +175,7 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | `.visuel-bloc` | Photo arrondie, sans ombre ni effet de survol |
 | `.bilan-card` | Carte grise des résultats et apprentissages |
 | `.liens-projet` | Boutons vers les publications (LinkedIn, Behance, Instagram) |
+| `.palette` | Pastilles de couleurs d'un projet (Jelys, Tourly) |
 
 ### Pages annexes
 
@@ -179,7 +183,6 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 |---|---|
 | `mentions-legales.html`, `politique-confidentialite.html` | Carte blanche `.legal` sur fond noir |
 | `404.html` | Grand "404" avec étoile qui tourne, boutons et liens de rebond |
-| `merci.html` | Page de confirmation après l'envoi d'un message |
 
 ---
 
@@ -215,4 +218,8 @@ Courbe utilisée pour les entrées : `cubic-bezier(.2, .8, .2, 1)`.
 3. Pas d'ombre sur les photos des pages projet.
 4. Les titres peuvent faire deux lignes, le texte reste aligné à gauche en dessous.
 5. Chaque page projet a sa palette `--projet-*` et garde la structure : en-tête, parties 01 à 04, bilan, liens.
+7. Les styles des pages projet vivent dans `style.css` / `style.min.css`. Une page projet ne contient dans son `<style>` que son bloc `:root` de palette (plus, au besoin, une règle propre au projet).
+8. Éléments identiques sur toutes les pages (projets, 404) : favicon `images/icons/favicon.svg`, menu à 5 liens (À propos, Compétences, Projets, Parcours, Contact), onglet stage, pied de page avec mentions légales et politique de confidentialité, `script.js`.
 6. Images : WebP, 480 px de large pour le carrousel et les miniatures, 1100 px pour les grands visuels.
+9. Arrondis imbriqués : rayon intérieur = rayon extérieur − marge (0 si le résultat est ≤ 0). Les pastilles (`999px`) sont exemptées. Ex. : badge « En cours » à 17px du bord d'une tuile à 28px.
+10. Mobile : `overflow-x: clip` sur `html` et `body`, grilles en `minmax(0, 1fr)` (jamais `1fr` seul), titres avec `overflow-wrap: anywhere`, texte cliquable toujours sur une seule ligne (l'onglet stage a une version courte sous 700px).

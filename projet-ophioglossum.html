@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ophioglossum · Maëlys Chauvet · Designer UX/UI</title>
   <meta name="description" content="Étude de cas du projet Ophioglossum : site web dynamique en PHP et MySQL, structuré en architecture MVC.">
-  <link rel="icon" type="image/x-icon" sizes="32x32" href="images/FAVICON.ico">
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&family=Roboto:wght@400;500;700&display=swap">
@@ -20,260 +20,6 @@
       --projet-fonce: #484D42;     /* textes et titres */
       --projet-accent: #FEFFF2;    /* crème */
     }
-
-    .projet-header {
-      background: var(--projet-clair);
-      color: var(--projet-fonce);
-      padding: 130px var(--marge) 50px;
-      border-bottom-left-radius: var(--rayon-cadre);
-      border-bottom-right-radius: var(--rayon-cadre);
-      position: relative;
-    }
-
-    .projet-retour {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      background: var(--blanc);
-      color: var(--projet-fonce);
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      margin-bottom: 28px;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .projet-retour:hover {
-      transform: translateX(-4px);
-      background: var(--projet-principal);
-      color: var(--blanc);
-    }
-
-    .projet-en-tete-grid > div:first-child { padding-bottom: 56px; } /* remonte le bloc texte pour qu'il paraisse centré */
-    .projet-en-tete-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .partie-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      background: var(--blanc);
-      color: var(--projet-principal);
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 14px;
-    }
-
-    .projet-titre {
-      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-      color: var(--projet-principal);
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .projet-intro {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: var(--projet-fonce);
-      opacity: 0.95;
-      text-align: left;
-      margin-bottom: 20px;
-    }
-
-
-
-    /* Sections de conception éditoriales (SANS AUCUN TRAIT NI OMBRE) */
-    .section-conception {
-      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
-      margin: 0 auto;
-      padding: clamp(60px, 8vw, 90px) 0 20px 0;
-    }
-
-    /* Badges "Partie 0X" : même fond pour TOUTES les parties (bilan inclus) */
-    .section-conception .partie-badge,
-    .section-bilan .partie-badge {
-      background: var(--projet-clair);
-    }
-
-    /* Titres : texte toujours sous le titre, retour à la ligne autorisé */
-    .section-conception h2,
-    .section-bilan h2 {
-      display: block;
-      font-size: clamp(1.8rem, 3vw, 2.3rem);
-      line-height: 1.15;
-      color: var(--projet-fonce);
-      margin: 0 0 20px;
-      text-align: left;
-      text-wrap: balance;
-    }
-    .projet-titre { line-height: 1.05; text-wrap: balance; }
-    .projet-intro--bilan { font-size: 0.95rem; margin: 0 0 20px; max-width: none; }
-
-    .projet-infos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 32px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .projet-infos li { display: flex; flex-direction: column; gap: 2px; }
-    .projet-infos strong {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--projet-principal);
-    }
-    .projet-infos span { font-size: 0.92rem; font-weight: 500; color: var(--projet-fonce); }
-
-    /* Aucune ombre sur les visuels */
-    .projet-header img, .visuel-bloc, .visuel-bloc img, .bento-v figure, .bento-v img {
-      box-shadow: none; filter: none;
-    }
-
-    /* Carrousel bento vertical infini */
-    .bento-v {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      height: 480px;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
-    }
-    .bento-v__col { overflow: hidden; }
-    .bento-v__track {
-      display: flex;
-      flex-direction: column;
-      animation: bento-monte 32s linear infinite;
-      will-change: transform;
-    }
-    .bento-v__col--inverse .bento-v__track { animation-name: bento-descend; animation-duration: 38s; }
-    .bento-v__set {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-bottom: 14px;
-    }
-    .bento-v figure {
-      margin: 0;
-      aspect-ratio: var(--ar, 1/1);
-      border-radius: 20px;
-      overflow: hidden;
-      background: var(--blanc);
-    }
-    .bento-v img { width: 100%; height: 100%; object-fit: cover; }
-    @keyframes bento-monte    { from { transform: translateY(0); }    to { transform: translateY(-50%); } }
-    @keyframes bento-descend  { from { transform: translateY(-50%); } to { transform: translateY(0); } }
-
-    .texte-riche p {
-      font-size: 0.98rem;
-      line-height: 1.75;
-      margin-bottom: 16px;
-      color: var(--noir);
-      text-align: left;
-    }
-
-    .grille-2colonnes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: start;
-    }
-    .texte-riche .partie-badge { margin-bottom: 14px; }
-    .texte-riche h2 { margin-top: 0; }
-
-    .visuel-bloc {
-      border-radius: 20px;
-      overflow: hidden;
-      background: var(--projet-clair);
-      height: 320px;
-    }
-    .visuel-bloc img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Section Bilan épurée, sans aucune ombre */
-    .section-bilan {
-      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
-      margin: 60px auto;
-      padding: clamp(40px, 6vw, 64px) 0;
-    }
-
-    .bilan-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-top: 24px;
-    }
-
-    .bilan-card {
-      background: var(--gris);
-      padding: 28px;
-      border-radius: 20px;
-    }
-    .bilan-card h3 {
-      font-size: 1.1rem;
-      color: var(--projet-principal);
-      margin-bottom: 10px;
-    }
-    .bilan-card p {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin: 0;
-      color: var(--noir);
-    }
-
-    /* Liens vers les publications du projet */
-    .section-liens {
-      width: min(var(--largeur-max), calc(100% - 2 * var(--marge)));
-      margin: 0 auto 60px;
-    }
-    .section-liens h2 {
-      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-      color: var(--projet-fonce);
-      margin: 0 0 20px;
-      text-wrap: balance;
-    }
-    .liens-projet { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .liens-projet a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      background: var(--projet-clair);
-      color: var(--projet-fonce);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: transform 0.2s, background 0.2s, color 0.2s;
-    }
-    .liens-projet a:hover {
-      transform: translateY(-2px);
-      background: var(--projet-principal);
-      color: var(--blanc);
-    }
-
-    @media (max-width: 860px) {
-      .projet-en-tete-grid > div:first-child { padding-bottom: 0; }
-      .projet-en-tete-grid, .grille-2colonnes, .bilan-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .visuel-bloc {
-        height: 240px;
-      }
-      .bento-v { height: 380px; }
-    }
   </style>
 </head>
 <body>
@@ -284,7 +30,7 @@
   <div class="cadre" aria-hidden="true"></div>
   <div class="cache-haut" aria-hidden="true"></div>
   <div class="cache-bas">
-    <a href="index.html#contact" class="stage-onglet">Je cherche un stage de 6 mois à partir de janvier 2027. Écrivez-moi, je réponds vite !</a>
+    <a href="index.html#contact" class="stage-onglet"><span class="stage-onglet__long">Je cherche un stage de 6 mois à partir de janvier 2027. Écrivez-moi, je réponds vite !</span><span class="stage-onglet__court">Stage dès janvier 2027 · Écrivez-moi !</span></a>
   </div>
   <div class="header-degrade" aria-hidden="true"></div>
   
@@ -297,7 +43,6 @@
     </button>
     <nav id="nav" aria-label="Navigation principale">
       <ul class="nav__liens">
-        <li><a href="index.html#accueil">Accueil</a></li>
         <li><a href="index.html#apropos">À propos</a></li>
         <li><a href="index.html#competences">Compétences</a></li>
         <li><a href="index.html#projets">Projets</a></li>
@@ -470,7 +215,7 @@
         </div>
       </div>
     </div>
-    <p class="contact__legal">© 2026 Maëlys Chauvet · <a href="mentions-legales.html">Mentions légales</a></p>
+    <p class="contact__legal">© 2026 Maëlys Chauvet · <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></p>
   </footer>
 
   <script src="script.js" defer></script>

@@ -8,7 +8,7 @@
   <title>Page introuvable · Maëlys Chauvet · Designer UX/UI</title>
   <meta name="description" content="Cette page n'existe pas ou n'existe plus. Retrouvez le portfolio de Maëlys Chauvet, designer UX/UI.">
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/x-icon" sizes="32x32" href="images/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@700&family=Roboto:wght@400;500;700&display=swap">
@@ -74,19 +74,34 @@
     .erreur__liens a:hover { background: var(--rose); }
     .erreur__signal { margin: 18px 0 0; font-size: 0.78rem; opacity: 0.75; }
     .erreur__signal a { text-decoration: underline; text-underline-offset: 3px; }
-    .erreur__signal a:hover { color: #c93fc7; }
+    .erreur__signal a:hover { color: var(--rose-hover); }
   </style>
 </head>
 <body>
 
   <div class="cadre" aria-hidden="true"></div>
   <div class="cache-haut" aria-hidden="true"></div>
-  <div class="cache-bas"></div>
+  <div class="cache-bas">
+    <a href="index.html#contact" class="stage-onglet"><span class="stage-onglet__long">Je cherche un stage de 6 mois à partir de janvier 2027. Écrivez-moi, je réponds vite !</span><span class="stage-onglet__court">Stage dès janvier 2027 · Écrivez-moi !</span></a>
+  </div>
   <div class="header-degrade" aria-hidden="true"></div>
+  
   <header class="nav">
     <a href="index.html#accueil" class="nav__logo" aria-label="Accueil">
       <img src="images/icons/icon-logo.svg" alt="Logo Maëlys Chauvet" width="120" height="30">
     </a>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" aria-label="Navigation principale">
+      <ul class="nav__liens">
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="index.html#competences">Compétences</a></li>
+        <li><a href="index.html#projets">Projets</a></li>
+        <li><a href="index.html#parcours">Parcours</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="page-flottante">
@@ -107,12 +122,35 @@
         <a href="index.html#projets">Projets</a>
         <a href="index.html#parcours">Parcours</a>
         <a href="index.html#contact">Contact</a>
-        <a href="cv.pdf" download>Télécharger mon CV</a>
+        <a href="cv/CV-Maelys-CHAUVET.pdf" download>Télécharger mon CV</a>
       </nav>
 
       <p class="erreur__signal">Un lien cassé ? <a href="mailto:hello.maelyschauvet@gmail.com?subject=Lien%20cass%C3%A9%20sur%20le%20portfolio">Dis-le-moi par mail</a>, je corrige vite.</p>
     </section>
   </main>
+
+  <!-- FOOTER -->
+  <footer class="contact" id="contact">
+    <div class="contact__contenu reveal">
+      <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
+      <div class="contact__texte">
+        <h2>On travaille ensemble ?</h2>
+        <p>Je cherche un stage de 6 mois à partir de janvier 2027.<br>Écrivez-moi, je réponds vite !</p>
+        <a class="contact__mail" href="mailto:hello.maelyschauvet@gmail.com">hello.maelyschauvet@gmail.com</a>
+        <div class="contact__actions">
+          <a href="index.html#projets" class="btn">Voir mes projets</a>
+          <ul class="reseaux">
+            <li><a href="https://www.linkedin.com/in/ma%C3%ABlys-chauvet/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></li>
+            <li><a href="https://www.behance.net/MaelysChvt" target="_blank" rel="noopener" aria-label="Behance">Bē</a></li>
+            <li><a href="https://www.instagram.com/meagraph/" target="_blank" rel="noopener" aria-label="Instagram">Ig</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="contact__legal">© 2026 Maëlys Chauvet · <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></p>
+  </footer>
+
+  <script src="script.js" defer></script>
 
 </body>
 </html>
