@@ -120,54 +120,39 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   gap: 8px;
   padding: 9px 18px calc(var(--cadre) + 6px);
   border-radius: 18px 18px 0 0;
-  background: linear-gradient(110deg, var(--noir) 0%, var(--prune) 35%, var(--prune-clair) 50%, var(--prune) 65%, var(--noir) 100%);
-  background-size: 300% 100%;
+  background: var(--noir);
   color: var(--blanc);
-  font-size: .72rem;
-  font-weight: 500;
+  font-size: .78rem;
+  font-weight: 700;
   line-height: 1.3;
   pointer-events: auto;
-  animation: defile-onglet 8s ease-in-out infinite;
   transition: padding-top .25s ease;
 }
 .stage-onglet:hover { padding-top: 15px; }
-@keyframes defile-onglet {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
 
 /* ==========================================================
    DEGRADÉ HAUT DE PAGE (DERRIÈRE LE HEADER)
    ========================================================== */
-.header-degrade {
-  position: fixed;
-  top: var(--cadre);
-  left: var(--cadre);
-  right: var(--cadre);
-  height: 140px;
-  background: linear-gradient(to bottom, rgba(var(--blanc-rgb), 1) 0%, rgba(var(--blanc-rgb), 0) 100%);
-  pointer-events: none;
-  z-index: 890;
-}
+.header-degrade { display: none; } /* plus de voile blanc sous la barre */
 
 /* ==========================================================
    NAVIGATION PRINCIPALE
    ========================================================== */
+/* Barre basique pleine largeur, collée en haut de la page (dans le cadre noir) */
 .nav {
   position: fixed;
-  top: calc(var(--cadre) + 18px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(920px, calc(100% - 2 * var(--cadre) - 32px));
-  max-width: calc(100% - 2 * var(--marge) + 32px);
+  top: var(--cadre);
+  left: var(--cadre);
+  right: var(--cadre);
+  width: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 28px;
-  background: rgba(var(--blanc-rgb), .88);
-  backdrop-filter: blur(10px);
-  border-radius: 22px;
-  box-shadow: 0 12px 40px rgba(var(--noir-rgb), .10);
+  /* même marge latérale que le contenu des sections (cadre noir déduit, contenu centré à 1100px max) */
+  padding: 20px max(clamp(20px, 5vw, 64px), calc((100vw - var(--largeur-max)) / 2 - var(--cadre)));
+  background: rgba(var(--blanc-rgb), .72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   z-index: 900;
 }
 .nav__logo img { height: 30px; width: auto; }
@@ -205,10 +190,61 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   border-radius: 999px;
   font-size: .75rem;
   font-weight: 500;
-  transition: transform .2s, box-shadow .2s;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(var(--rose-rgb), .55); }
-.btn--cv { border-radius: 14px; }
+
+/* Tous les boutons : survol = légère montée + fond rose → noir balayé de gauche à droite par l'étoile.
+   Pas d'ombre. Sur fond noir (footer), le remplissage est blanc pour rester visible. */
+.btn {
+  --btn-fill: var(--noir);
+  --btn-fill-texte: var(--blanc);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .3s ease, color .45s ease;
+}
+.contact .btn { --btn-fill: var(--blanc); --btn-fill-texte: var(--noir); }
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  transition-duration: .55s;
+  transition-timing-function: cubic-bezier(.65, 0, .35, 1);
+}
+/* fond qui se remplit de gauche à droite */
+.btn::before {
+  inset: 0;
+  background: var(--btn-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition-property: transform;
+}
+/* étoile qui mène le balayage (même masque que le portrait en étoile) */
+.btn::after {
+  top: 50%;
+  left: 0;
+  width: 4em;
+  aspect-ratio: 489 / 499;
+  background: var(--btn-fill);
+  -webkit-mask: url('images/icons/icon-etoile.svg') no-repeat center / contain;
+  mask: url('images/icons/icon-etoile.svg') no-repeat center / contain;
+  transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  transition-property: left, transform;
+}
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: none;
+  color: var(--btn-fill-texte);
+}
+.btn:hover::before,
+.btn:focus-visible::before { transform: scaleX(1); }
+.btn:hover::after,
+.btn:focus-visible::after {
+  left: 100%;
+  transform: translate(-50%, -50%) scale(1) rotate(180deg);
+}
 
 /* ==========================================================
    SECTION 1 : HERO (ACCUEIL)
@@ -314,8 +350,9 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   justify-content: center;
   align-items: center;
   gap: 8px;
-  padding: 40px 0 80px;
+  padding: 40px 0 clamp(24px, 4vw, 40px);
 }
+.competences { padding-bottom: 0; }
 .carte {
   flex: 0 1 260px;
   transform: translateY(var(--dy, 0)) rotate(var(--rot, 0deg));
@@ -332,7 +369,7 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 /* ==========================================================
    SECTION 4 : PROJETS (BENTO)
    ========================================================== */
-.projets { padding-bottom: 40px; }
+.projets { padding-top: clamp(32px, 5vw, 56px); padding-bottom: 40px; }
 
 .filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .filtre {
@@ -493,7 +530,7 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   width: min(900px, 100%);
   margin: 48px auto 0;
   padding-top: 20px;
-  border-top: 1px solid rgba(var(--blanc-rgb), .15);
+  text-align: center;
   font-size: .75rem;
   opacity: .8;
 }
@@ -559,8 +596,8 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 
 @media (max-width: 520px) {
   :root { --cadre: 10px; --rayon-cadre: 20px; }
-  .nav { padding: 8px 16px; }
-  .stage-onglet { font-size: .65rem; padding: 8px 14px calc(var(--cadre) + 5px); }
+  .nav { padding-top: 16px; padding-bottom: 16px; }
+  .stage-onglet { font-size: .7rem; padding: 8px 14px calc(var(--cadre) + 5px); }
   .nav__liens { gap: 10px; }
   .nav__liens a { font-size: .72rem; }
   .bento { grid-auto-columns: 200px; grid-template-rows: repeat(2, 170px); }
@@ -593,26 +630,28 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 
 /* Mobile : burger visible, menu caché */
 @media (max-width: 860px) {
-  .burger { display: flex; }
+  .burger { display: flex; margin-right: -8px; } /* hamburger à droite, barres alignées sur la marge */
 
-  /* Le <nav> INTÉRIEUR du header, pas le header lui-même */
+  /* Le menu agrandit la barre elle-même : même fond, même flou, ouverture fluide */
+  .nav { flex-wrap: wrap; }
   .nav > nav {
-    display: none;
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
+    display: grid;
+    grid-template-rows: 0fr;
     width: 100%;
-    padding: 18px 24px;
-    background: rgba(var(--blanc-rgb), .97);
-    backdrop-filter: blur(10px);
-    border-radius: 18px;
-    box-shadow: 0 12px 40px rgba(var(--noir-rgb), .15);
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows .35s cubic-bezier(.2, .8, .2, 1), opacity .25s ease, visibility 0s linear .35s;
+  }
+  .nav > nav.active {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows .35s cubic-bezier(.2, .8, .2, 1), opacity .3s ease .05s, visibility 0s;
   }
 
-  .nav > nav.active { display: block; }
-
-  .nav__liens { flex-direction: column; gap: 14px; }
-  .nav__liens a { font-size: .95rem; }
+  .nav__liens { flex-direction: column; gap: 2px; min-height: 0; overflow: hidden; }
+  .nav__liens a { display: block; padding: 11px 0; font-size: 1rem; }
+  .nav__liens li:last-child { padding-bottom: 8px; }
 
   /* Burger animé en croix */
   .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -972,3 +1011,14 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .poster-card__content p { font-size: 0.9rem; color: var(--projet-fonce); margin: 0; opacity: 0.85; line-height: 1.5; }
 @media (max-width: 900px) { .poster-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .poster-bento-grid { grid-template-columns: minmax(0, 1fr); } .poster-card--large { grid-column: span 1; } }
+/* ==========================================================
+   AJUSTEMENTS : navbar plus large + mobile équilibré
+   ========================================================== */
+@media (max-width: 860px) {
+  /* Espaces plus réguliers */
+  .section__entete { gap: 12px; margin-bottom: 28px; }
+  .apropos__carte { gap: 28px; padding: 36px 24px; }
+  .boutons { gap: 8px; }
+  .contact { padding-top: 64px; padding-bottom: calc(64px + var(--cadre)); }
+  .contact__legal { margin-top: 36px; }
+}

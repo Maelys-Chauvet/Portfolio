@@ -31,7 +31,7 @@ Référentiel des couleurs, typographies, espacements et composants du site. Tou
 |---|---|---|
 | `--rose-tuile` | `#f3a6f1` | Fond des tuiles projets |
 | `--rose-hover` | `#c93fc7` | Hover des liens (nav, mentions légales) |
-| `--prune` / `--prune-clair` | `#5a2f59` / `#8a3f88` | Dégradé animé de l'onglet "stage" |
+| `--prune` / `--prune-clair` | `#5a2f59` / `#8a3f88` | Anciennement le dégradé de l'onglet "stage" (non utilisées aujourd'hui) |
 | `--blob-1` / `--blob-2` / `--blob-3` | `rgb(255,148,253)` → `rgb(255,105,240)` → `rgb(238,130,238)` | Dégradé du blob (portrait en étoile) |
 | `--noir-rgb`, `--rose-rgb`, `--blanc-rgb`, `--noir-pur-rgb` | triplets RGB | Pour les ombres et dégradés : `rgba(var(--noir-rgb), .12)` |
 | `--masque` | `#000` | Masques en dégradé (opaque) |
@@ -105,10 +105,9 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | Valeur | Usage |
 |---|---|
 | `999px` | Boutons, filtres, tags, pastilles |
-| `14px` | Encart "En ce moment", bouton CV, boutons réseaux (10px) |
+| `14px` | Encart "En ce moment", boutons réseaux (10px) |
 | `18px` | Étapes du parcours |
 | `20px` | Visuels et cartes des pages projet |
-| `22px` | Barre de navigation |
 | `28px` | Tuiles projets, cadre (`--rayon-cadre`, 20px sous 520px) |
 | `48px` | Grande carte "À propos" |
 
@@ -117,10 +116,9 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | Usage | Valeur |
 |---|---|
 | Page flottante | `0 20px 40px rgba(0,0,0,0.25)` |
-| Navigation | `0 12px 40px rgba(38,38,38,.10)` |
 | Encart | `0 14px 30px rgba(38,38,38,.15)` |
 | Étapes du parcours | `0 10px 24px rgba(38,38,38,.12)` |
-| Bouton au survol | `0 6px 16px rgba(255,148,253,.55)` |
+| Bouton au survol (hors section À propos) | `0 6px 16px rgba(255,148,253,.55)` |
 | **Photos des pages projet** | **aucune** |
 
 ### Points de rupture
@@ -139,7 +137,8 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | Classe | Description |
 |---|---|
 | `.btn` | Pastille rose, texte `0.75rem` / 500. Au survol : monte de 2px + halo rose |
-| `.btn--cv` | Variante au coin moins arrondi (`14px`) avec icône de téléchargement |
+| `.btn` (tous les boutons) | Au survol : pas d'ombre, monte de 3px, fond rose → noir balayé de gauche à droite par l'étoile (`icon-etoile.svg`), texte blanc. Dans le footer (fond noir), le remplissage est blanc (`--btn-fill`) |
+| `.btn--cv` | Bouton CV : même arrondi que les autres (`999px`), avec icône de téléchargement |
 | `.btn--voir-plus` | Fond gris, texte gras, devient rose au survol |
 | `.filtre` / `.filtre.is-actif` | Pastille grise, rose quand elle est active ou survolée |
 
@@ -148,9 +147,9 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | Classe | Description |
 |---|---|
 | `.cadre`, `.cache-haut`, `.cache-bas` | Cadre noir fixe autour de la page |
-| `.nav` | Barre flottante translucide avec flou (`backdrop-filter`) |
+| `.nav` | Barre basique pleine largeur (dans le cadre noir), translucide avec flou (`backdrop-filter`), sans arrondi ni ombre ni voile blanc dessous. Mobile : hamburger à gauche, puis logo |
 | `.burger` | Menu mobile (3 traits qui forment une croix à l'ouverture) |
-| `.stage-onglet` | Onglet en bas de l'écran, dégradé animé, annonce la recherche de stage |
+| `.stage-onglet` | Onglet en bas de l'écran, noir uni (comme le cadre), texte blanc gras, annonce la recherche de stage |
 
 ### Contenu
 
@@ -176,6 +175,7 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | `.bilan-card` | Carte grise des résultats et apprentissages |
 | `.liens-projet` | Boutons vers les publications (LinkedIn, Behance, Instagram) |
 | `.palette` | Pastilles de couleurs d'un projet (Jelys, Tourly) |
+| `.poster-bento-grid` / `.poster-card` (+ `--large`) | Galerie d'affiches de `projet-poster.html` : 3 colonnes, 2 sous 900px, 1 sous 600px |
 
 ### Pages annexes
 
@@ -194,7 +194,6 @@ Le site n'a pas de variables d'espacement, mais voici les valeurs utilisées.
 | `entree-hero` | Zoom léger du titre d'accueil | `0.5s` |
 | `tourne` | Rotation de l'étoile | `14s`, en boucle |
 | `rebond` | Flèche d'accueil qui rebondit | `2s`, en boucle |
-| `defile-onglet` | Dégradé de l'onglet stage | `8s`, en boucle |
 | `bento-monte` / `bento-descend` | Carrousel vertical des pages projet | `32s` / `38s`, en boucle |
 
 Courbe utilisée pour les entrées : `cubic-bezier(.2, .8, .2, 1)`.
@@ -214,12 +213,12 @@ Courbe utilisée pour les entrées : `cubic-bezier(.2, .8, .2, 1)`.
 ## 8. Règles d'usage
 
 1. Une nouvelle couleur passe d'abord par une variable dans `:root`.
-2. Les boutons ont toujours des coins en pastille (`999px`), sauf le bouton CV.
+2. Les boutons ont toujours des coins en pastille (`999px`), bouton CV compris.
 3. Pas d'ombre sur les photos des pages projet.
 4. Les titres peuvent faire deux lignes, le texte reste aligné à gauche en dessous.
 5. Chaque page projet a sa palette `--projet-*` et garde la structure : en-tête, parties 01 à 04, bilan, liens.
+6. Images : WebP, 480 px de large pour le carrousel et les miniatures, 1100 px pour les grands visuels.
 7. Les styles des pages projet vivent dans `style.css` / `style.min.css`. Une page projet ne contient dans son `<style>` que son bloc `:root` de palette (plus, au besoin, une règle propre au projet).
 8. Éléments identiques sur toutes les pages (projets, 404) : favicon `images/icons/favicon.svg`, menu à 5 liens (À propos, Compétences, Projets, Parcours, Contact), onglet stage, pied de page avec mentions légales et politique de confidentialité, `script.js`.
-6. Images : WebP, 480 px de large pour le carrousel et les miniatures, 1100 px pour les grands visuels.
 9. Arrondis imbriqués : rayon intérieur = rayon extérieur − marge (0 si le résultat est ≤ 0). Les pastilles (`999px`) sont exemptées. Ex. : badge « En cours » à 17px du bord d'une tuile à 28px.
 10. Mobile : `overflow-x: clip` sur `html` et `body`, grilles en `minmax(0, 1fr)` (jamais `1fr` seul), titres avec `overflow-wrap: anywhere`, texte cliquable toujours sur une seule ligne (l'onglet stage a une version courte sous 700px).
