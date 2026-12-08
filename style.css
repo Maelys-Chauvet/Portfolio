@@ -319,13 +319,13 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .carte {
   flex: 0 1 260px;
   transform: translateY(var(--dy, 0)) rotate(var(--rot, 0deg));
-  filter: drop-shadow(0 8px 12px rgba(var(--noir-rgb), .1));
+  filter: drop-shadow(1px 6px 2px rgba(var(--noir-rgb), .1));
   transition: transform .2s ease, filter .2s ease;
   cursor: pointer;
 }
 .carte:hover {
   transform: translateY(calc(var(--dy, 0px) - 16px)) rotate(0deg) scale(1.05);
-  filter: drop-shadow(0 14px 20px rgba(var(--noir-rgb), .15));
+  filter: drop-shadow(1px 6px 2px rgba(var(--noir-rgb), .15));
   z-index: 5;
 }
 
@@ -959,3 +959,16 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 @media (max-width: 400px) {
   .contact__mail { font-size: .85rem; }
 }
+/* Galerie d'affiches (projet-poster.html) */
+.section-poster-bento { width: min(var(--largeur-max), calc(100% - 2 * var(--marge))); margin: 60px auto; padding: 0; }
+.poster-bento-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 24px; }
+.poster-card { background: var(--projet-clair); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.poster-card--large { grid-column: span 2; }
+.poster-card figure { margin: 0; aspect-ratio: 3 / 4; width: 100%; background: var(--blanc); overflow: hidden; }
+.poster-card--large figure { aspect-ratio: 16 / 10; }
+.poster-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster-card__content { padding: 20px 24px; }
+.poster-card__content h3 { font-size: 1.1rem; color: var(--projet-principal); margin-bottom: 6px; }
+.poster-card__content p { font-size: 0.9rem; color: var(--projet-fonce); margin: 0; opacity: 0.85; line-height: 1.5; }
+@media (max-width: 900px) { .poster-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .poster-bento-grid { grid-template-columns: minmax(0, 1fr); } .poster-card--large { grid-column: span 1; } }
