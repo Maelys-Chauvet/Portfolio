@@ -12,7 +12,7 @@
   --noir-pur-rgb: 0, 0, 0;
   --rose-rgb: 255, 148, 253;
   --blanc-rgb: 254, 254, 254;
-  --rose-tuile: #f3a6f1;
+  --rose-tuile: #ffffff;
   --rose-hover: #c93fc7;
   --prune: #5a2f59;
   --prune-clair: #8a3f88;
@@ -665,9 +665,9 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
    (mobile < 520px : 200x170 | 200x356 | 416x170 | 416x356)
    Cadrage de l'image : style="--pos:center 30%" sur le <img> (optionnel)
    ========================================================== */
-.tuile__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);pointer-events:none;z-index:0}
+.tuile__img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,center);pointer-events:none;z-index:0}
 .tuile--img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(var(--noir-rgb),.78) 0%,rgba(var(--noir-rgb),.35) 38%,rgba(var(--noir-rgb),0) 65%);z-index:1}
-.tuile--img>span{position:relative;z-index:2}
+.tuile--img>span:not(.tuile__badge){position:relative;z-index:2}
 .tuile--img .tuile__nom,.tuile--img .tuile__desc{color:var(--blanc)}
 .tuile--img .tuile__desc{opacity:.92}
 
@@ -1022,3 +1022,4 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   .contact { padding-top: 64px; padding-bottom: calc(64px + var(--cadre)); }
   .contact__legal { margin-top: 36px; }
 }
+

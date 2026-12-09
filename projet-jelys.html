@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jelys · Maëlys Chauvet · Designer UX/UI</title>
-  <meta name="description" content="Étude de cas du projet Jelys : maquette Figma d'un site web retraçant l'histoire de Nintendo.">
+  <meta name="description" content="Étude de cas du projet Jelys : maquettes mobile et desktop d'un site retraçant l'histoire de Nintendo, réalisées sur Figma en binôme.">
   <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +12,31 @@
   <link rel="stylesheet" href="style.min.css">
   <style>
     /* ==========================================================
-       CODE COULEUR DÉDIÉ AU PROJET : JELYS
+       CODE COULEUR DÉDIÉ AU PROJET : JELYS (mode sombre uniquement)
        ========================================================== */
     :root {
-      --projet-principal: #E60012; /* rouge Nintendo */
-      --projet-clair: #F7EFDD;     /* teinte claire de l'or, fonds d'en-tête, badges, liens */
-      --projet-fonce: #363636;     /* textes et titres */
-      --projet-accent: #D8B476;    /* or Famicom */
-      --projet-bleu: #03ADEF;      /* bleu Joy-Con */
+      --projet-principal: #D8B476; /* or Famicom : titres, accents */
+      --projet-clair: #2B2B2B;     /* surfaces sombres : en-tête, badges, visuels, liens */
+      --projet-fonce: #F7EFDD;     /* textes clairs */
+      --projet-accent: #D8B476;
+      --projet-rouge: #E60012;     /* rouge Nintendo : badge et survols */
     }
+
+    /* Mode sombre : pas de version claire */
+    .page-flottante { background: #363636; }
+    .projet-header .partie-badge { background: var(--projet-rouge); color: var(--blanc); }
+    .projet-retour { background: #363636; color: var(--projet-fonce); }
+    .projet-retour:hover,
+    .liens-projet a:hover { background: var(--projet-rouge); color: var(--blanc); }
+    .texte-riche p, .bilan-card p { color: var(--projet-fonce); }
+    .bilan-card { background: var(--projet-clair); }
+
+    /* Barre de navigation sombre (logo passé en blanc : retire la ligne filter si tu préfères ses couleurs) */
+    .nav { background: rgba(43, 43, 43, .72); }
+    .nav__logo img { filter: brightness(0) invert(1); }
+    .nav__liens a { color: var(--projet-fonce); }
+    .nav__liens a:hover { color: var(--projet-principal); }
+    .burger span { background: var(--projet-fonce); }
   </style>
 </head>
 <body>
@@ -31,7 +47,7 @@
   <div class="cadre" aria-hidden="true"></div>
   <div class="cache-haut" aria-hidden="true"></div>
   <div class="cache-bas">
-    <a href="index.html#contact" class="stage-onglet"><span class="stage-onglet__long">Je cherche un stage de 8 mois minimum à partir d'avril 2027. Écrivez-moi, je réponds vite !</span><span class="stage-onglet__court">Stage dès avril 2027 · Écrivez-moi !</span></a>
+    <a href="index.html#contact" class="stage-onglet"><span class="stage-onglet__long">Je cherche un stage de 8 semaines minimum à partir d'avril 2027. Écrivez-moi, je réponds vite !</span><span class="stage-onglet__court">Stage dès avril 2027 · Écrivez-moi !</span></a>
   </div>
   <div class="header-degrade" aria-hidden="true"></div>
   
@@ -65,11 +81,11 @@
         <div>
           <span class="partie-badge">UI/UX</span> <!-- Design / Dev / UI/UX / Vidéo -->
           <h1 class="projet-titre">Jelys</h1>
-          <p class="projet-intro">Maquette de site web réalisée sur Figma, qui retrace l'histoire de Nintendo à travers une interface colorée, claire et inspirée de l'univers du jeu vidéo.</p>
+          <p class="projet-intro">Maquettes mobile et desktop d'un site retraçant l'histoire de Nintendo à travers une narration visuelle, colorée et dynamique, à l'image de ses interfaces.</p>
           <!-- Infos projet : modifie / ajoute / supprime des lignes selon le projet -->
           <ul class="projet-infos">
-            <li><strong>Logiciels</strong><span>Figma</span></li>
-            <li><strong>Type</strong><span>Projet personnel</span></li>
+            <li><strong>Logiciels</strong><span>Figma, Affinity</span></li>
+            <li><strong>Cadre</strong><span>Projet universitaire (hors SAÉ) · en binôme avec Jenny</span></li>
             <li><strong>Réalisé en</strong><span>2026</span></li>
           </ul>
         </div>
@@ -108,14 +124,14 @@
       </div>
     </section>
 
-    <!-- PARTIE 1 : CONTEXTE & OBJECTIFS -->
+    <!-- PARTIE 1 -->
     <section class="section-conception reveal">
       <div class="grille-2colonnes">
         <div class="texte-riche">
           <span class="partie-badge">Partie 01</span>
-          <h2>Contexte & Objectifs</h2>
-          <p>Jelys est un projet personnel : la maquette d'un site web consacré à l'histoire de Nintendo, de ses débuts à ses consoles les plus récentes. L'objectif était de raconter cette histoire de façon visuelle et rythmée, dans une interface claire et agréable à parcourir.</p>
-          <p>Ce projet m'a aussi permis de travailler un sujet qui me passionne, avec une vraie liberté créative.</p>
+          <h2>Contexte &amp; Objectif</h2>
+          <p>Jelys est un projet universitaire réalisé en binôme avec Jenny, dans le cadre des ressources de la formation (hors SAÉ). L'objectif : concevoir une maquette en versions mobile et ordinateur qui retrace l'histoire de Nintendo à travers des interfaces.</p>
+          <p>Nous voulions une narration stylisée et dynamique, à l'image des interfaces Nintendo, en évitant les pages longues et denses façon Wikipédia.</p>
         </div>
         <div class="visuel-bloc">
           <img src="images/projets/jelys/IMG7.webp" alt="Contexte du projet Jelys" loading="lazy">
@@ -123,14 +139,14 @@
       </div>
     </section>
 
-    <!-- PARTIE 2 : RECHERCHE & ANALYSE -->
+    <!-- PARTIE 2 -->
     <section class="section-conception reveal">
       <div class="grille-2colonnes">
         <div class="texte-riche">
           <span class="partie-badge">Partie 02</span>
-          <h2>Recherche & Planche tendance</h2>
-          <p>Pour trouver la direction du projet, j'ai réalisé une planche tendance dans Figma. Elle réunit les logos de Nintendo, Sony et Xbox, des consoles emblématiques comme la NES et la Switch, des typographies et des visuels d'ambiance.</p>
-          <p>Cette planche m'a servi de référence tout au long du projet pour garder une identité cohérente.</p>
+          <h2>Recherches &amp; Planche tendance</h2>
+          <p>Nous avons réalisé une planche tendance, une veille sur les concurrents et les sources existantes, identifié les cibles et choisi les couleurs.</p>
+          <p>Le constat : les ressources existantes ressemblent souvent à un format « Wikipédia », peu intuitif. Cela nous a orientés vers une approche plus visuelle, colorée et imagée.</p>
         </div>
         <div class="visuel-bloc">
           <img src="images/projets/jelys/IMG8.webp" alt="Planche tendance du projet Jelys" loading="lazy">
@@ -138,56 +154,35 @@
       </div>
     </section>
 
-    <!-- PARTIE 3 : INTENTIONS CRÉATIVES -->
+    <!-- PARTIE 3 -->
     <section class="section-conception reveal">
       <div class="grille-2colonnes">
         <div class="texte-riche">
           <span class="partie-badge">Partie 03</span>
-          <h2>Intentions créatives & Identité</h2>
-          <p>La palette est directement issue de la planche tendance : le rouge emblématique de Nintendo, l'or des consoles Famicom, un gris très foncé pour les contrastes et un bleu inspiré des manettes de la Switch.</p>
-          <p>Les typographies, larges et affirmées, donnent un côté rétro-gaming tout en restant lisibles sur l'écran.</p>
-          <ul class="palette" aria-label="Palette de couleurs du projet">
-            <li style="--c:#D8B476"><span></span>D8B476</li>
-            <li style="--c:#E60012"><span></span>E60012</li>
-            <li style="--c:#363636"><span></span>363636</li>
-            <li style="--c:#03ADEF"><span></span>03ADEF</li>
-          </ul>
+          <h2>Maquettes &amp; Interfaces</h2>
+          <p>Nous avons créé deux maquettes, mobile et desktop, ainsi que des prototypes interactifs sur Figma (wireframes, composants, styles). Le logo a été réalisé sur Affinity.</p>
+          <p>L'objectif était de se démarquer avec un rendu plus vivant et ludique, qui met en valeur l'histoire de Nintendo et sa présentation.</p>
         </div>
         <div class="visuel-bloc">
-          <img src="images/projets/jelys/IMG9.webp" alt="Palette et intentions créatives de Jelys" loading="lazy">
+          <img src="images/projets/jelys/IMG10.webp" alt="Maquettes Figma du site Jelys" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- PARTIE 4 : RÉALISATION & DÉCLINAISONS -->
-    <section class="section-conception reveal">
-      <div class="grille-2colonnes">
-        <div class="texte-riche">
-          <span class="partie-badge">Partie 04</span>
-          <h2>Maquette & Interface</h2>
-          <p>L'interface a été conçue dans Figma, avec une mise en page claire qui met en valeur chaque étape de l'histoire de la marque et des consoles.</p>
-          <p>Le soin apporté aux couleurs, aux espacements et à la cohérence des écrans donne un rendu fidèle à l'univers Nintendo.</p>
-        </div>
-        <div class="visuel-bloc">
-          <img src="images/projets/jelys/IMG10.webp" alt="Maquette Figma du site Jelys" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <!-- PARTIE 5 : BILAN -->
+    <!-- PARTIE 4 : BILAN -->
     <section class="section-bilan reveal">
-      <span class="partie-badge">Partie 05</span>
-      <h2>Résultats & Apprentissages</h2>
-      <p class="projet-intro projet-intro--bilan">Ce projet m'a permis de construire une identité visuelle complète à partir d'une planche tendance, puis de la décliner dans une maquette cohérente sur Figma.</p>
-      
+      <span class="partie-badge">Partie 04</span>
+      <h2>Résultats &amp; Apprentissages</h2>
+      <p class="projet-intro projet-intro--bilan">Ce projet m'a fait nettement progresser sur Figma et sur la recherche d'inspiration, de l'analyse de l'existant jusqu'aux prototypes.</p>
+
       <div class="bilan-grid">
         <div class="bilan-card">
           <h3>Compétences développées</h3>
-          <p>Création d'une planche tendance, définition d'une palette et d'une direction artistique, et maquettage d'interfaces sur Figma.</p>
+          <p>Forte montée en compétences sur Figma (création de composants, gestion des styles), ainsi que sur la recherche d'inspiration et l'analyse de l'existant.</p>
         </div>
         <div class="bilan-card">
-          <h3>Perspectives & Améliorations</h3>
-          <p>La maquette pourrait être prolongée par un prototype interactif et par une version mobile.</p>
+          <h3>Perspectives &amp; Améliorations</h3>
+          <p>Mieux structurer et gérer les variables sur Figma, approfondir l'organisation globale du projet, aller plus loin que le périmètre initial et pousser davantage le prototypage.</p>
         </div>
       </div>
     </section>
@@ -210,7 +205,7 @@
       <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
       <div class="contact__texte">
         <h2>On travaille ensemble ?</h2>
-        <p>Designer graphique et UI/UX, je cherche un stage de 8 mois minimum à partir d'avril 2027.<br>Écrivez-moi, je réponds vite !</p>
+        <p>Designer graphique et UI/UX, je cherche un stage de 8 semaines minimum à partir d'avril 2027.<br>Écrivez-moi, je réponds vite !</p>
         <a class="contact__mail" href="mailto:hello.maelyschauvet@gmail.com">hello.maelyschauvet@gmail.com</a>
         <div class="contact__actions">
           <a href="index.html#projets" class="btn">Voir mes projets</a>

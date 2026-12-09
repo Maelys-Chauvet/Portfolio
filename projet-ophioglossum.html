@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ophioglossum · Maëlys Chauvet · Designer UX/UI</title>
-  <meta name="description" content="Étude de cas du projet Ophioglossum : site web dynamique en PHP et MySQL, structuré en architecture MVC.">
+  <meta name="description" content="Étude de cas du projet Ophioglossum : site web dynamique en PHP, JSON puis MySQL / MariaDB, refondu en architecture MVC (SAÉ 105 et SAÉ 203).">
   <link rel="icon" type="image/svg+xml" href="images/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
   <div class="cadre" aria-hidden="true"></div>
   <div class="cache-haut" aria-hidden="true"></div>
   <div class="cache-bas">
-    <a href="index.html#contact" class="stage-onglet"><span class="stage-onglet__long">Je cherche un stage de 8 mois minimum à partir d'avril 2027. Écrivez-moi, je réponds vite !</span><span class="stage-onglet__court">Stage dès avril 2027 · Écrivez-moi !</span></a>
+    <a href="index.html#contact" class="stage-onglet"><span class="stage-onglet__long">Je cherche un stage de 8 semaines minimum à partir d'avril 2027. Écrivez-moi, je réponds vite !</span><span class="stage-onglet__court">Stage dès avril 2027 · Écrivez-moi !</span></a>
   </div>
   <div class="header-degrade" aria-hidden="true"></div>
   
@@ -64,12 +64,12 @@
         <div>
           <span class="partie-badge">Dev</span> <!-- Design / Dev / UI/UX / Vidéo -->
           <h1 class="projet-titre">Ophioglossum</h1>
-          <p class="projet-intro">Site web dynamique développé en PHP et MySQL, structuré en architecture MVC : les contenus sont stockés en base de données et affichés à la demande.</p>
+          <p class="projet-intro">Site web dynamique développé en deux temps : d'abord en PHP et JSON (SAÉ 105), puis refondu en architecture MVC avec une base de données MySQL / MariaDB (SAÉ 203).</p>
           <!-- Infos projet : modifie / ajoute / supprime des lignes selon le projet -->
           <ul class="projet-infos">
-            <li><strong>Technologies</strong><span>PHP, MySQL, HTML, CSS</span></li>
-            <li><strong>Type</strong><span>Projet de formation</span></li>
-            <li><strong>Réalisé en</strong><span>2026</span></li>
+            <li><strong>Technologies</strong><span>HTML, CSS, PHP, JSON, MySQL / MariaDB, MVC</span></li>
+            <li><strong>Cadre</strong><span>Projet de formation · SAÉ 105 et SAÉ 203</span></li>
+            <li><strong>Réalisé en</strong><span>Début 2026</span></li>
           </ul>
         </div>
 
@@ -107,14 +107,14 @@
       </div>
     </section>
 
-    <!-- PARTIE 1 : CONTEXTE & OBJECTIFS -->
+    <!-- PARTIE 1 -->
     <section class="section-conception reveal">
       <div class="grille-2colonnes">
         <div class="texte-riche">
           <span class="partie-badge">Partie 01</span>
-          <h2>Contexte & Objectifs</h2>
-          <p>Ophioglossum est un site web dynamique : ses contenus ne sont pas écrits en dur dans les pages, ils sont stockés dans une base de données et affichés à la demande. L'objectif était de concevoir un site complet, de la base de données jusqu'à l'interface.</p>
-          <p>Le projet devait aussi me permettre de mettre en pratique une organisation de code professionnelle, plutôt qu'un simple assemblage de pages.</p>
+          <h2>Contexte &amp; Objectifs</h2>
+          <p>Ophioglossum est un site web dynamique : ses contenus ne sont pas écrits en dur dans les pages, ils sont affichés à la demande à partir de données. Le projet s'est déroulé en deux parties, la SAÉ 105 puis la SAÉ 203.</p>
+          <p>L'objectif était de concevoir un site complet, de l'interface jusqu'à la base de données, et de mettre en pratique une organisation de code professionnelle plutôt qu'un simple assemblage de pages.</p>
         </div>
         <div class="visuel-bloc">
           <img src="images/projets/ophioglossum/IMG7.webp" alt="Contexte du projet Ophioglossum" loading="lazy">
@@ -122,29 +122,29 @@
       </div>
     </section>
 
-    <!-- PARTIE 2 : RECHERCHE & ANALYSE -->
+    <!-- PARTIE 2 -->
     <section class="section-conception reveal">
       <div class="grille-2colonnes">
         <div class="texte-riche">
           <span class="partie-badge">Partie 02</span>
-          <h2>Conception & Base de données</h2>
-          <p>La première étape a été de modéliser les données : identifier les éléments du site, leurs informations et les relations entre eux, puis les traduire en tables MySQL.</p>
-          <p>Cette structure sert de socle au projet : chaque fonctionnalité s'appuie sur des requêtes claires vers la base.</p>
+          <h2>SAÉ 105 : interface &amp; structure dynamique</h2>
+          <p>La première partie couvre la conception de l'interface (UI/UX), l'intégration front-end en HTML et CSS, puis une première structure dynamique basée sur PHP et des fichiers JSON.</p>
+          <p>Cette étape, la plus complexe à appréhender, a posé les bases du site : sections, pages et logique d'affichage.</p>
         </div>
         <div class="visuel-bloc">
-          <img src="images/projets/ophioglossum/IMG8.webp" alt="Conception de la base de données Ophioglossum" loading="lazy">
+          <img src="images/projets/ophioglossum/IMG8.webp" alt="Interface et structure du projet Ophioglossum (SAÉ 105)" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- PARTIE 3 : INTENTIONS CRÉATIVES -->
+    <!-- PARTIE 3 -->
     <section class="section-conception reveal">
       <div class="grille-2colonnes">
         <div class="texte-riche">
           <span class="partie-badge">Partie 03</span>
-          <h2>Architecture MVC</h2>
-          <p>Le code est séparé en trois couches : le Modèle gère les données et les requêtes MySQL, la Vue gère l'affichage HTML, et le Contrôleur fait le lien entre les deux selon la page demandée.</p>
-          <p>Cette séparation rend le projet plus lisible et plus simple à faire évoluer : on peut modifier l'interface sans toucher à la logique.</p>
+          <h2>SAÉ 203 : architecture MVC &amp; base de données</h2>
+          <p>La seconde partie a demandé une refonte complète de l'arborescence et du code pour adopter l'architecture MVC : le Modèle gère les données et les requêtes, la Vue gère l'affichage HTML, et le Contrôleur fait le lien selon la page demandée.</p>
+          <p>Les données ont migré du JSON vers une base de données relationnelle (MySQL / MariaDB), ce qui rend le projet plus lisible et plus simple à faire évoluer.</p>
         </div>
         <div class="visuel-bloc">
           <img src="images/projets/ophioglossum/IMG9.webp" alt="Architecture MVC du projet Ophioglossum" loading="lazy">
@@ -152,13 +152,13 @@
       </div>
     </section>
 
-    <!-- PARTIE 4 : RÉALISATION & DÉCLINAISONS -->
+    <!-- PARTIE 4 -->
     <section class="section-conception reveal">
       <div class="grille-2colonnes">
         <div class="texte-riche">
           <span class="partie-badge">Partie 04</span>
-          <h2>Développement & Fonctionnalités</h2>
-          <p>Les pages sont générées dynamiquement en PHP à partir des données de la base. L'interface en HTML et CSS reste claire et cohérente d'une page à l'autre.</p>
+          <h2>Fonctionnalités développées</h2>
+          <p>De nouvelles fonctionnalités sont venues enrichir le site : un système d'authentification (connexion utilisateur), un espace commentaires, l'affichage des articles, ainsi qu'un système de tri et de filtrage sur la page.</p>
           <p>Le résultat est un site fonctionnel dont le contenu peut évoluer sans réécrire les pages.</p>
         </div>
         <div class="visuel-bloc">
@@ -170,17 +170,17 @@
     <!-- PARTIE 5 : BILAN -->
     <section class="section-bilan reveal">
       <span class="partie-badge">Partie 05</span>
-      <h2>Résultats & Apprentissages</h2>
-      <p class="projet-intro projet-intro--bilan">Ce projet m'a permis de passer d'un site statique à une application structurée, de la conception de la base de données jusqu'à l'affichage des pages.</p>
-      
+      <h2>Résultats &amp; Apprentissages</h2>
+      <p class="projet-intro projet-intro--bilan">Ce projet m'a permis de passer de pages purement statiques à des sites web dynamiques, structurés et évolutifs grâce à l'architecture MVC, avec une progression nette entre la première SAÉ et la seconde, bien mieux maîtrisée.</p>
+
       <div class="bilan-grid">
         <div class="bilan-card">
           <h3>Compétences développées</h3>
-          <p>Modélisation d'une base de données MySQL, programmation PHP et organisation du code en architecture MVC.</p>
+          <p>Développement back-end en PHP, gestion de bases de données (MySQL / MariaDB), mise en place et compréhension d'une architecture MVC, et rigueur dans l'organisation du code.</p>
         </div>
         <div class="bilan-card">
-          <h3>Perspectives & Améliorations</h3>
-          <p>Le projet pourrait évoluer avec de nouvelles fonctionnalités, un renforcement de la sécurité et une meilleure gestion des contenus.</p>
+          <h3>Perspectives &amp; Améliorations</h3>
+          <p>Finaliser le module permettant aux utilisateurs de rédiger et publier directement de nouveaux articles depuis l'interface, ajouter d'autres fonctionnalités interactives, et renforcer la sécurité (protection des formulaires, gestion des sessions, sécurisation des requêtes vers la base de données).</p>
         </div>
       </div>
     </section>
@@ -203,7 +203,7 @@
       <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
       <div class="contact__texte">
         <h2>On travaille ensemble ?</h2>
-        <p>Designer graphique et UI/UX, je cherche un stage de 8 mois minimum à partir d'avril 2027.<br>Écrivez-moi, je réponds vite !</p>
+        <p>Designer graphique et UI/UX, je cherche un stage de 8 semaines minimum à partir d'avril 2027.<br>Écrivez-moi, je réponds vite !</p>
         <a class="contact__mail" href="mailto:hello.maelyschauvet@gmail.com">hello.maelyschauvet@gmail.com</a>
         <div class="contact__actions">
           <a href="index.html#projets" class="btn">Voir mes projets</a>
