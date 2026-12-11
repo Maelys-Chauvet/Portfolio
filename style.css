@@ -262,6 +262,10 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .hero__titre {
   width: min(75vw, 900px);
   height: auto;
+  /* Recentrage optique (l'export du logo n'est pas centré) : change ces 2 valeurs. + = droite / bas, - = gauche / haut */
+  --hero-decalage-x: 0px;
+  --hero-decalage-y: 0px;
+  translate: var(--hero-decalage-x) var(--hero-decalage-y);
   animation: entree-hero .5s cubic-bezier(.2, .8, .2, 1) both;
 }
 .hero__lien-etoile {
