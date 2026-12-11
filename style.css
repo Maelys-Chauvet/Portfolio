@@ -490,6 +490,9 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .etape h3 { font-size: 1.1rem; margin-bottom: 6px; }
 .etape p:last-child { margin: 0; font-size: .82rem; }
 .parcours__etoile { width: 64px; flex: none; }
+.etape--img { min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; filter: drop-shadow(1px 6px 2px rgba(var(--noir-rgb), .1)); transition: transform .3s, filter .2s ease; }
+.etape--img:hover { filter: drop-shadow(1px 6px 2px rgba(var(--noir-rgb), .15)); }
+.etape--img img { display: block; width: 100%; height: auto; }
 
 /* ==========================================================
    SECTION 6 : CONTACT & FOOTER
@@ -1022,4 +1025,3 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   .contact { padding-top: 64px; padding-bottom: calc(64px + var(--cadre)); }
   .contact__legal { margin-top: 36px; }
 }
-
