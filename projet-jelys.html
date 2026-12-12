@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.min.css">
   <style>
     /* ==========================================================
-       CODE COULEUR DÉDIÉ AU PROJET : JELYS (mode sombre uniquement)
+       CODE COULEUR DÉDIÉ AU PROJET : JELYS (hero sombre, reste de la page claire)
        ========================================================== */
     :root {
       --projet-principal: #D8B476; /* or Famicom : titres, accents */
@@ -22,21 +22,18 @@
       --projet-rouge: #E60012;     /* rouge Nintendo : badge et survols */
     }
 
-    /* Mode sombre : pas de version claire */
-    .page-flottante { background: #363636; }
+    /* Page en mode clair (fond blanc, header du site normal).
+       Seul l'en-tête du projet (hero) reste sombre. */
     .projet-header .partie-badge { background: var(--projet-rouge); color: var(--blanc); }
     .projet-retour { background: #363636; color: var(--projet-fonce); }
-    .projet-retour:hover,
-    .liens-projet a:hover { background: var(--projet-rouge); color: var(--blanc); }
-    .texte-riche p, .bilan-card p { color: var(--projet-fonce); }
-    .bilan-card { background: var(--projet-clair); }
+    a.projet-retour, .liens-projet a { --btn-fill: var(--projet-rouge); } /* couleur du balayage au survol */
 
-    /* Barre de navigation sombre (logo passé en blanc : retire la ligne filter si tu préfères ses couleurs) */
-    .nav { background: rgba(43, 43, 43, .72); }
-    .nav__logo img { filter: brightness(0) invert(1); }
-    .nav__liens a { color: var(--projet-fonce); }
-    .nav__liens a:hover { color: var(--projet-principal); }
-    .burger span { background: var(--projet-fonce); }
+    /* Textes sur fond clair : noir du site, or foncé pour rester lisible */
+    .section-conception h2,
+    .section-bilan h2,
+    .section-liens h2 { color: var(--noir); }
+    .projet-intro--bilan { color: var(--noir); }
+    .bilan-card h3 { color: #8C6A2B; }
   </style>
 </head>
 <body>
@@ -202,7 +199,7 @@
   <!-- FOOTER -->
   <footer class="contact" id="contact">
     <div class="contact__contenu reveal">
-      <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
+      <div class="blob blob--contact"><img src="images/portraits/portrait-maelys-chauvet1.webp" alt="Portrait de Maëlys Chauvet" loading="lazy" decoding="async"></div>
       <div class="contact__texte">
         <h2>On travaille ensemble ?</h2>
         <p>Designer graphique et UI/UX, je cherche un stage de 8 semaines minimum à partir d'avril 2027.<br>Écrivez-moi, je réponds vite !</p>

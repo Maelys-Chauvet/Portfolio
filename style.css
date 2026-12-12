@@ -192,9 +192,9 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   font-weight: 500;
 }
 
-/* Tous les boutons : survol = légère montée + fond rose → noir balayé de gauche à droite par l'étoile.
+/* Tous les boutons (+ boutons des pages projet) : survol = légère montée + fond rose → noir balayé de gauche à droite par l'étoile.
    Pas d'ombre. Sur fond noir (footer), le remplissage est blanc pour rester visible. */
-.btn {
+:is(.btn, .projet-retour, .liens-projet a) {
   --btn-fill: var(--noir);
   --btn-fill-texte: var(--blanc);
   position: relative;
@@ -202,9 +202,9 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   isolation: isolate;
   transition: transform .3s ease, color .45s ease;
 }
-.contact .btn { --btn-fill: var(--blanc); --btn-fill-texte: var(--noir); }
-.btn::before,
-.btn::after {
+.contact :is(.btn, .projet-retour, .liens-projet a) { --btn-fill: var(--blanc); --btn-fill-texte: var(--noir); }
+:is(.btn, .projet-retour, .liens-projet a)::before,
+:is(.btn, .projet-retour, .liens-projet a)::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -213,7 +213,7 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   transition-timing-function: cubic-bezier(.65, 0, .35, 1);
 }
 /* fond qui se remplit de gauche à droite */
-.btn::before {
+:is(.btn, .projet-retour, .liens-projet a)::before {
   inset: 0;
   background: var(--btn-fill);
   transform: scaleX(0);
@@ -221,7 +221,7 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   transition-property: transform;
 }
 /* étoile qui mène le balayage (même masque que le portrait en étoile) */
-.btn::after {
+:is(.btn, .projet-retour, .liens-projet a)::after {
   top: 50%;
   left: 0;
   width: 4em;
@@ -232,16 +232,16 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   transform: translate(-50%, -50%) scale(0) rotate(0deg);
   transition-property: left, transform;
 }
-.btn:hover,
-.btn:focus-visible {
+:is(.btn, .projet-retour, .liens-projet a):hover,
+:is(.btn, .projet-retour, .liens-projet a):focus-visible {
   transform: translateY(-3px);
   box-shadow: none;
   color: var(--btn-fill-texte);
 }
-.btn:hover::before,
-.btn:focus-visible::before { transform: scaleX(1); }
-.btn:hover::after,
-.btn:focus-visible::after {
+:is(.btn, .projet-retour, .liens-projet a):hover::before,
+:is(.btn, .projet-retour, .liens-projet a):focus-visible::before { transform: scaleX(1); }
+:is(.btn, .projet-retour, .liens-projet a):hover::after,
+:is(.btn, .projet-retour, .liens-projet a):focus-visible::after {
   left: 100%;
   transform: translate(-50%, -50%) scale(1) rotate(180deg);
 }
@@ -302,10 +302,12 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  -webkit-mask-image: radial-gradient(circle at center, black 70%, transparent 100%);
-  mask-image: radial-gradient(circle at center, black 70%, transparent 100%);
+  /* Avatar sticker : entier (contain), dézoomé et légèrement incliné. Règle --sticker-zoom / --sticker-rot pour ajuster */
+  --sticker-zoom: .68;
+  --sticker-rot: 8deg;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(var(--sticker-zoom)) rotate(var(--sticker-rot));
 }
 
 /* ==========================================================
@@ -736,12 +738,6 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   font-size: 0.78rem;
   font-weight: 500;
   margin-bottom: 28px;
-  transition: transform 0.2s, background 0.2s;
-}
-.projet-retour:hover {
-  transform: translateX(-4px);
-  background: var(--projet-principal);
-  color: var(--blanc);
 }
 
 .projet-en-tete-grid > div:first-child { padding-bottom: 56px; } /* remonte le bloc texte pour qu'il paraisse centré */
@@ -948,13 +944,10 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 500;
-  transition: transform 0.2s, background 0.2s, color 0.2s;
 }
-.liens-projet a:hover {
-  transform: translateY(-2px);
-  background: var(--projet-principal);
-  color: var(--blanc);
-}
+
+/* Couleur du balayage des boutons des pages projet (surchargeable par page : --btn-fill) */
+a.projet-retour, .liens-projet a { --btn-fill: var(--projet-principal); --btn-fill-texte: var(--blanc); }
 
 /* Pastilles de palette (pages Jelys, Tourly…) */
 .palette { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
