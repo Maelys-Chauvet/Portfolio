@@ -1009,6 +1009,13 @@ a.projet-retour, .liens-projet a { --btn-fill: var(--projet-principal); --btn-fi
 .poster-card__content { padding: 20px 24px; }
 .poster-card__content h3 { font-size: 1.1rem; color: var(--projet-principal); margin-bottom: 6px; }
 .poster-card__content p { font-size: 0.9rem; color: var(--projet-fonce); margin: 0; opacity: 0.85; line-height: 1.5; }
+/* Sections de la galerie (logos / affiches / dessins) */
+.poster-section__entete { margin-bottom: 28px; }
+.poster-section__entete h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin: 12px 0 8px; }
+.poster-section__entete p { margin: 0; max-width: 560px; }
+.section-poster-bento { scroll-margin-top: 100px; }
+.section-poster-bento + .section-poster-bento { margin-top: 90px; }
+.poster-bento-grid--carre .poster-card figure { aspect-ratio: 1 / 1; }
 @media (max-width: 900px) { .poster-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .poster-bento-grid { grid-template-columns: minmax(0, 1fr); } .poster-card--large { grid-column: span 1; } }
 /* ==========================================================
@@ -1021,4 +1028,11 @@ a.projet-retour, .liens-projet a { --btn-fill: var(--projet-principal); --btn-fi
   .boutons { gap: 8px; }
   .contact { padding-top: 64px; padding-bottom: calc(64px + var(--cadre)); }
   .contact__legal { margin-top: 36px; }
+}
+
+/* iPhone / Chrome : la barre d'URL qui se réduit au scroll laissait un vide sous le cadre noir.
+   On cale le cadre sur la hauteur dynamique de l'écran (dvh) au lieu de bottom:0. */
+@supports (height: 100dvh) {
+  .cadre { inset: var(--cadre) var(--cadre) auto var(--cadre); height: calc(100dvh - 2 * var(--cadre)); }
+  .cache-bas { bottom: auto; top: calc(100dvh - var(--cadre)); }
 }
